@@ -45,51 +45,130 @@
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-    /* Dark theme */
-    html.dark body {
-      background: linear-gradient(135deg, #0b1120 0%, #0f172a 50%, #111827 100%);
-      color: #f1f5f9;
+    /* 3-Theme variables & accents: black, gray, light */
+    :root {
+      --hero-from: #4338ca;
+      --hero-to: #1d4ed8;
     }
-    html.dark ::-webkit-scrollbar-track { background: #0f172a; }
-    html.dark ::-webkit-scrollbar-thumb { background: #334155; }
-    html.dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
-    html.dark header {
-      background: rgba(15, 23, 42, 0.92) !important;
-      border-color: #1e293b !important;
+    html[data-theme="light"] {
+      --hero-from: #4338ca;
+      --hero-to: #1d4ed8;
     }
-    html.dark .bg-white,
-    html.dark .bg-white\/90 {
-      background-color: #1e293b !important;
+    html[data-theme="gray"] {
+      --hero-from: #3f3f46;
+      --hero-to: #27272a;
     }
-    html.dark .bg-slate-50 {
-      background-color: #0f172a !important;
+    html[data-theme="black"] {
+      --hero-from: #18181b;
+      --hero-to: #000000;
     }
-    html.dark .bg-slate-100 {
-      background-color: #334155 !important;
+
+    .hero-banner {
+      background: linear-gradient(135deg, var(--hero-from) 0%, var(--hero-to) 100%) !important;
     }
-    html.dark .bg-slate-200 {
-      background-color: #475569 !important;
+
+    /* Theme swatch active ring */
+    .theme-dot.active {
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2563eb;
+      transform: scale(1.1);
     }
-    html.dark .hover\:bg-slate-50:hover {
-      background-color: #334155 !important;
+    html.dark .theme-dot.active {
+      box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff;
     }
-    html.dark .hover\:bg-slate-100:hover,
-    html.dark .hover\:bg-slate-200:hover {
-      background-color: #475569 !important;
+
+    /* Gray theme (رمادي) */
+    html[data-theme="gray"] body {
+      background: #18181b !important;
+      color: #f4f4f5;
     }
+    html[data-theme="gray"] ::-webkit-scrollbar-track { background: #18181b; }
+    html[data-theme="gray"] ::-webkit-scrollbar-thumb { background: #3f3f46; }
+    html[data-theme="gray"] ::-webkit-scrollbar-thumb:hover { background: #52525b; }
+    html[data-theme="gray"] header {
+      background: rgba(39, 39, 42, 0.94) !important;
+      border-color: #3f3f46 !important;
+    }
+    html[data-theme="gray"] .bg-white,
+    html[data-theme="gray"] .bg-white\/90,
+    html[data-theme="gray"] .bg-white\/95 {
+      background-color: #27272a !important;
+    }
+    html[data-theme="gray"] .bg-slate-50 { background-color: #18181b !important; }
+    html[data-theme="gray"] .bg-slate-100 { background-color: #3f3f46 !important; }
+    html[data-theme="gray"] .bg-slate-200 { background-color: #52525b !important; }
+    html[data-theme="gray"] .hover\:bg-slate-50:hover,
+    html[data-theme="gray"] .hover\:bg-slate-100:hover,
+    html[data-theme="gray"] .hover\:bg-slate-200:hover { background-color: #52525b !important; }
+    html[data-theme="gray"] .border-slate-100,
+    html[data-theme="gray"] .border-slate-200,
+    html[data-theme="gray"] .border-slate-200\/70,
+    html[data-theme="gray"] .border-slate-200\/80,
+    html[data-theme="gray"] .border-slate-300 {
+      border-color: #3f3f46 !important;
+    }
+    html[data-theme="gray"] .sticky-bar {
+      background: rgba(39, 39, 42, 0.96) !important;
+      border-color: #52525b !important;
+    }
+    html[data-theme="gray"] .hero-banner {
+      border: 1px solid #52525b;
+    }
+
+    /* Black theme (أسود أساسي مع أزرار بيضاء واضحة) */
+    html[data-theme="black"] body {
+      background: #000000 !important;
+      color: #ffffff;
+    }
+    html[data-theme="black"] ::-webkit-scrollbar-track { background: #000000; }
+    html[data-theme="black"] ::-webkit-scrollbar-thumb { background: #27272a; }
+    html[data-theme="black"] header {
+      background: rgba(10, 10, 10, 0.96) !important;
+      border-color: #27272a !important;
+    }
+    html[data-theme="black"] .bg-white,
+    html[data-theme="black"] .bg-white\/90,
+    html[data-theme="black"] .bg-white\/95 {
+      background-color: #0b0b0d !important;
+    }
+    html[data-theme="black"] .bg-slate-50 { background-color: #000000 !important; }
+    html[data-theme="black"] .bg-slate-100 { background-color: #18181b !important; }
+    html[data-theme="black"] .bg-slate-200 { background-color: #27272a !important; }
+    html[data-theme="black"] .hover\:bg-slate-50:hover,
+    html[data-theme="black"] .hover\:bg-slate-100:hover,
+    html[data-theme="black"] .hover\:bg-slate-200:hover { background-color: #27272a !important; }
+    html[data-theme="black"] .text-slate-600,
+    html[data-theme="black"] .text-slate-500 { color: #a1a1aa !important; }
+    html[data-theme="black"] .border-slate-100,
+    html[data-theme="black"] .border-slate-200,
+    html[data-theme="black"] .border-slate-200\/70,
+    html[data-theme="black"] .border-slate-200\/80,
+    html[data-theme="black"] .border-slate-300 {
+      border-color: #27272a !important;
+    }
+    html[data-theme="black"] .sticky-bar {
+      background: rgba(10, 10, 10, 0.96) !important;
+      border-color: #27272a !important;
+    }
+    html[data-theme="black"] .hero-banner {
+      border: 1px solid #27272a;
+    }
+    /* Crisp white buttons in Black theme */
+    html[data-theme="black"] #btn-start-quiz:not(:disabled) {
+      background-color: #ffffff !important;
+      color: #000000 !important;
+    }
+    html[data-theme="black"] #btn-start-quiz:not(:disabled):hover {
+      background-color: #e4e4e7 !important;
+    }
+
+    /* Shared dark text & semantic badges */
     html.dark .text-slate-900 { color: #f8fafc !important; }
-    html.dark .text-slate-800 { color: #e2e8f0 !important; }
-    html.dark .text-slate-700 { color: #cbd5e1 !important; }
-    html.dark .text-slate-600 { color: #94a3b8 !important; }
-    html.dark .text-slate-500 { color: #94a3b8 !important; }
-    html.dark .text-slate-400 { color: #64748b !important; }
-    html.dark .border-slate-100,
-    html.dark .border-slate-200,
-    html.dark .border-slate-200\/70,
-    html.dark .border-slate-200\/80,
-    html.dark .border-slate-300 {
-      border-color: #334155 !important;
-    }
+    html.dark .text-slate-800 { color: #e4e4e7 !important; }
+    html.dark .text-slate-700 { color: #d4d4d8 !important; }
+    html.dark .text-slate-600 { color: #a1a1aa !important; }
+    html.dark .text-slate-500 { color: #a1a1aa !important; }
+    html.dark .text-slate-400 { color: #71717a !important; }
+
     html.dark .bg-indigo-50,
     html.dark .bg-indigo-50\/60 {
       background-color: rgba(79, 70, 229, 0.22) !important;
@@ -154,13 +233,9 @@
       border-color: rgba(6, 182, 212, 0.4) !important;
     }
     html.dark .option-btn:hover:not(:disabled) {
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
     }
-    html.dark .sticky-bar {
-      background: rgba(15, 23, 42, 0.94) !important;
-      border-color: #334155 !important;
-    }
-  </style>
+    </style>
 </head>
 <body class="antialiased">
   <div id="app" class="max-w-4xl mx-auto px-4 py-6 sm:py-8">
@@ -175,16 +250,19 @@
           </svg>
         </div>
         <div>
-          <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">اختبار إلكتروني علم الأرض والفضاء </h1>
-          <p class="text-xs sm:text-sm text-slate-500">جميع أسئلة الاختيار من متعدد وصح وخطأ  (186 سؤالاً)</p>
+          <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">اختبار إلكتروني - علم الأرض والفضاء</h1>
+          <p class="text-xs sm:text-sm text-slate-500">جميع أسئلة الاختيار من متعدد وصح وخطأ (186 سؤالاً)</p>
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <button id="btn-theme-toggle" type="button" title="تبديل المظهر الداكن والفاتح"
-          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition flex items-center gap-1.5">
-          <span id="theme-icon">🌙</span>
-          <span id="theme-label">داكن</span>
-        </button>
+        <div id="theme-picker" class="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1.5 rounded-xl border border-slate-200" title="اختر مظهر الصفحة">
+          <button type="button" data-theme-opt="black" title="أسود" aria-label="المظهر الأسود"
+            class="theme-dot px-2.5 py-1 rounded-lg text-[11px] font-bold bg-black text-white border border-zinc-700 transition">أسود</button>
+          <button type="button" data-theme-opt="gray" title="رمادي" aria-label="المظهر الرمادي"
+            class="theme-dot px-2.5 py-1 rounded-lg text-[11px] font-bold bg-zinc-600 text-white border border-zinc-500 transition">رمادي</button>
+          <button type="button" data-theme-opt="light" title="أبيض" aria-label="المظهر الأبيض"
+            class="theme-dot px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-blue-700 border border-blue-300 transition">أبيض</button>
+        </div>
         <div id="header-actions" class="flex items-center gap-2"></div>
       </div>
     </header>
@@ -1329,6 +1407,7 @@
       view: "setup", // "setup" | "quiz" | "results"
       selectedChapters: new Set([1, 2, 3, 4, 5, 6]),
       questionTypeFilter: "all", // "all" | "mcq" | "tf"
+      questionOrder: "random", // "random" | "ordered"
       feedbackMode: "instant", // "instant" | "exam"
       quizQuestions: [],
       currentIndex: 0,
@@ -1342,26 +1421,30 @@
       theme: "light"
     };
 
+    const VALID_THEMES = ["black", "gray", "light"];
     try {
       const savedTheme = localStorage.getItem("earth_space_quiz_theme_v1");
-      if (savedTheme === "dark" || savedTheme === "light") state.theme = savedTheme;
+      if (savedTheme === "dark" || savedTheme === "navy") state.theme = "gray";
+      else if (VALID_THEMES.includes(savedTheme)) state.theme = savedTheme;
     } catch (e) {}
 
     function applyTheme() {
-      const isDark = state.theme === "dark";
+      const isDark = state.theme === "black" || state.theme === "gray";
+      document.documentElement.setAttribute("data-theme", state.theme);
       document.documentElement.classList.toggle("dark", isDark);
-      const icon = document.getElementById("theme-icon");
-      const label = document.getElementById("theme-label");
-      if (icon) icon.textContent = isDark ? "☀️" : "🌙";
-      if (label) label.textContent = isDark ? "فاتح" : "داكن";
+      document.querySelectorAll("[data-theme-opt]").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-theme-opt") === state.theme);
+      });
     }
 
-    document.getElementById("btn-theme-toggle").addEventListener("click", () => {
-      state.theme = state.theme === "dark" ? "light" : "dark";
-      try {
-        localStorage.setItem("earth_space_quiz_theme_v1", state.theme);
-      } catch (e) {}
-      applyTheme();
+    document.querySelectorAll("[data-theme-opt]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.theme = btn.getAttribute("data-theme-opt");
+        try {
+          localStorage.setItem("earth_space_quiz_theme_v1", state.theme);
+        } catch (e) {}
+        applyTheme();
+      });
     });
 
     // Load saved attempt history safely
@@ -1452,7 +1535,17 @@
       const pool = customQuestions ? customQuestions : getFilteredQuestions();
       if (pool.length === 0) return;
 
-      state.quizQuestions = shuffleArray(pool);
+      const orderedPool = state.questionOrder === "random" ? shuffleArray(pool) : [...pool];
+      state.quizQuestions = orderedPool.map(q => {
+        if (q.type !== "mcq") return { ...q };
+        const indexed = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+        const shuffledOpts = shuffleArray(indexed);
+        return {
+          ...q,
+          options: shuffledOpts.map(o => o.text),
+          answer: shuffledOpts.findIndex(o => o.isCorrect)
+        };
+      });
       state.currentIndex = 0;
       state.userAnswers = {};
       state.reviewFilter = "all";
@@ -1545,12 +1638,12 @@
       if (state.view === "quiz") {
         el.innerHTML = `
           <button id="btn-header-back" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 transition">
-            الإعدادات
+            الصفحة الرئيسية
           </button>
         `;
         document.getElementById("btn-header-back").addEventListener("click", () => {
           showConfirmModal(
-            "العودة إلى الإعدادات؟",
+            "العودة إلى الصفحة الرئيسية؟",
             "سيتم إنهاء المحاولة الحالية والعودة لاختيار الفصول.",
             () => { stopTimer(); state.view = "setup"; render(); },
             "العودة"
@@ -1638,36 +1731,45 @@
 
       const html = `
         <div class="space-y-5 fade-in">
-          <!-- Chapters Selection -->
-          <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <div>
-                <h2 class="text-base sm:text-lg font-bold text-slate-900">1. حدد الفصول التي تريد الاختبار فيها</h2>
-                <p class="text-xs text-slate-500 mt-0.5">سيتم خلط الأسئلة عشوائياً في كل مرة تبدأ فيها الاختبار</p>
-              </div>
-              <div class="flex items-center gap-2">
-                <button id="btn-select-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">تحديد الكل</button>
-                <button id="btn-clear-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">إلغاء الكل</button>
+          <!-- Top Start Hero Bar -->
+          <section class="hero-banner rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="text-xs text-white/80 font-semibold">عدد الأسئلة الجاهزة للاختبار</div>
+              <div class="text-2xl sm:text-3xl font-extrabold mt-0.5 tabular-nums">${pool.length} سؤال</div>
+              <div class="text-xs text-white/80 mt-1 flex flex-wrap items-center gap-2">
+                <span>${mcqCount} اختيار من متعدد</span>
+                <span>·</span>
+                <span>${tfCount} صح وخطأ</span>
+                <span>·</span>
+                <span>${state.questionOrder === "random" ? "ترتيب عشوائي" : "ترتيب مرتّب"}</span>
               </div>
             </div>
-            <div class="grid sm:grid-cols-2 gap-3">
-              ${chapterCardsHtml}
-            </div>
+            <button id="btn-start-quiz" ${pool.length === 0 ? "disabled" : ""}
+              class="w-full sm:w-auto px-7 py-3.5 rounded-xl font-extrabold text-sm sm:text-base transition shadow-sm flex items-center justify-center gap-2 ${
+                pool.length === 0
+                  ? "bg-white/30 text-white/70 cursor-not-allowed"
+                  : "bg-white text-slate-900 hover:bg-slate-100"
+              }">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3l14 9-14 9V3z"/>
+              </svg>
+              <span>ابدأ الاختبار الآن</span>
+            </button>
           </section>
 
-          <!-- Options Row -->
-          <section class="grid sm:grid-cols-2 gap-4">
+          <!-- Organized Options Row (3 Columns) -->
+          <section class="grid sm:grid-cols-3 gap-4">
             <!-- Question Type -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-              <h2 class="text-sm font-bold text-slate-900 mb-3">2. نوع الأسئلة</h2>
-              <div class="grid grid-cols-3 gap-2">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+              <h2 class="text-sm font-bold text-slate-900 mb-3">نوع الأسئلة</h2>
+              <div class="grid grid-cols-3 gap-1.5">
                 ${[
                   { id: "all", label: "الكل" },
-                  { id: "mcq", label: "اختياري فقط" },
-                  { id: "tf", label: "صح وخطأ فقط" }
+                  { id: "mcq", label: "اختياري" },
+                  { id: "tf", label: "صح/خطأ" }
                 ].map(t => `
                   <button type="button" data-type="${t.id}"
-                    class="py-2.5 px-2 rounded-xl text-xs font-bold border-2 transition ${
+                    class="py-2.5 px-1.5 rounded-xl text-xs font-bold border-2 transition ${
                       state.questionTypeFilter === t.id
                         ? "border-indigo-600 bg-indigo-600 text-white"
                         : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
@@ -1676,13 +1778,31 @@
               </div>
             </div>
 
-            <!-- Feedback Mode -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-              <h2 class="text-sm font-bold text-slate-900 mb-3">3. طريقة التصحيح</h2>
-              <div class="grid grid-cols-2 gap-2">
+            <!-- Question Order -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+              <h2 class="text-sm font-bold text-slate-900 mb-3">ترتيب الأسئلة</h2>
+              <div class="grid grid-cols-2 gap-1.5">
                 ${[
-                  { id: "instant", label: "تصحيح فوري" },
-                  { id: "exam", label: "بعد إنهاء الاختبار" }
+                  { id: "random", label: "عشوائي" },
+                  { id: "ordered", label: "غير عشوائي" }
+                ].map(o => `
+                  <button type="button" data-order="${o.id}"
+                    class="py-2.5 px-2 rounded-xl text-xs font-bold border-2 transition ${
+                      state.questionOrder === o.id
+                        ? "border-indigo-600 bg-indigo-600 text-white"
+                        : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                    }">${o.label}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <!-- Feedback Mode -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+              <h2 class="text-sm font-bold text-slate-900 mb-3">طريقة التصحيح</h2>
+              <div class="grid grid-cols-2 gap-1.5">
+                ${[
+                  { id: "instant", label: "فوري" },
+                  { id: "exam", label: "بعد التسليم" }
                 ].map(m => `
                   <button type="button" data-mode="${m.id}"
                     class="py-2.5 px-2 rounded-xl text-xs font-bold border-2 transition ${
@@ -1695,26 +1815,21 @@
             </div>
           </section>
 
-          <!-- Start Bar -->
-          <section class="bg-gradient-to-l from-indigo-700 to-blue-700 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <div class="text-xs text-indigo-100 font-semibold">عدد الأسئلة المختارة</div>
-              <div class="text-2xl sm:text-3xl font-extrabold mt-0.5 tabular-nums">${pool.length} سؤال</div>
-              <div class="text-xs text-indigo-100 mt-1">
-                ${mcqCount} اختيار من متعدد · ${tfCount} صح وخطأ
+          <!-- Chapters Selection -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900">حدد الفصول التي تريد الاختبار فيها</h2>
+                <p class="text-xs text-slate-500 mt-0.5">اختر فصلاً واحداً أو أكثر حسب رغبتك</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="btn-select-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">تحديد الكل</button>
+                <button id="btn-clear-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">إلغاء الكل</button>
               </div>
             </div>
-            <button id="btn-start-quiz" ${pool.length === 0 ? "disabled" : ""}
-              class="w-full sm:w-auto px-7 py-3.5 rounded-xl font-extrabold text-sm sm:text-base transition shadow-sm flex items-center justify-center gap-2 ${
-                pool.length === 0
-                  ? "bg-white/30 text-white/70 cursor-not-allowed"
-                  : "bg-white text-indigo-700 hover:bg-indigo-50"
-              }">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-              </svg>
-              <span>ابدأ الاختبار بترتيب عشوائي</span>
-            </button>
+            <div class="grid sm:grid-cols-2 gap-3">
+              ${chapterCardsHtml}
+            </div>
           </section>
 
           ${historyHtml}
@@ -1749,6 +1864,13 @@
       document.querySelectorAll("[data-type]").forEach(btn => {
         btn.addEventListener("click", () => {
           state.questionTypeFilter = btn.getAttribute("data-type");
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-order]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.questionOrder = btn.getAttribute("data-order");
           render();
         });
       });
