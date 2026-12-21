@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار محاكي - علوم الأرض والفضاء 1</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f0f4ff 0%, #f8fafc 50%, #eef2ff 100%);
+      min-height: 100vh;
+      color: #0f172a;
+    }
+    .option-btn {
+      transition: all 0.16s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .chapter-card {
+      transition: all 0.16s ease;
+    }
+    .chapter-card:hover {
+      transform: translateY(-1px);
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .progress-bar-fill {
+      transition: width 0.3s ease;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Dark theme */
+    html.dark body {
+      background: linear-gradient(135deg, #0b1120 0%, #0f172a 50%, #111827 100%);
+      color: #f1f5f9;
+    }
+    html.dark ::-webkit-scrollbar-track { background: #0f172a; }
+    html.dark ::-webkit-scrollbar-thumb { background: #334155; }
+    html.dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    html.dark header {
+      background: rgba(15, 23, 42, 0.92) !important;
+      border-color: #1e293b !important;
+    }
+    html.dark .bg-white,
+    html.dark .bg-white\/90 {
+      background-color: #1e293b !important;
+    }
+    html.dark .bg-slate-50 {
+      background-color: #0f172a !important;
+    }
+    html.dark .bg-slate-100 {
+      background-color: #334155 !important;
+    }
+    html.dark .bg-slate-200 {
+      background-color: #475569 !important;
+    }
+    html.dark .hover\:bg-slate-50:hover {
+      background-color: #334155 !important;
+    }
+    html.dark .hover\:bg-slate-100:hover,
+    html.dark .hover\:bg-slate-200:hover {
+      background-color: #475569 !important;
+    }
+    html.dark .text-slate-900 { color: #f8fafc !important; }
+    html.dark .text-slate-800 { color: #e2e8f0 !important; }
+    html.dark .text-slate-700 { color: #cbd5e1 !important; }
+    html.dark .text-slate-600 { color: #94a3b8 !important; }
+    html.dark .text-slate-500 { color: #94a3b8 !important; }
+    html.dark .text-slate-400 { color: #64748b !important; }
+    html.dark .border-slate-100,
+    html.dark .border-slate-200,
+    html.dark .border-slate-200\/70,
+    html.dark .border-slate-200\/80,
+    html.dark .border-slate-300 {
+      border-color: #334155 !important;
+    }
+    html.dark .bg-indigo-50,
+    html.dark .bg-indigo-50\/60 {
+      background-color: rgba(79, 70, 229, 0.22) !important;
+    }
+    html.dark .text-indigo-700,
+    html.dark .text-indigo-900 {
+      color: #c7d2fe !important;
+    }
+    html.dark .border-indigo-100,
+    html.dark .border-indigo-200 {
+      border-color: rgba(99, 102, 241, 0.45) !important;
+    }
+    html.dark .bg-emerald-50,
+    html.dark .bg-emerald-50\/40 {
+      background-color: rgba(16, 185, 129, 0.16) !important;
+    }
+    html.dark .text-emerald-700,
+    html.dark .text-emerald-800,
+    html.dark .text-emerald-900 {
+      color: #6ee7b7 !important;
+    }
+    html.dark .border-emerald-200 {
+      border-color: rgba(16, 185, 129, 0.4) !important;
+    }
+    html.dark .bg-rose-50,
+    html.dark .bg-rose-50\/40 {
+      background-color: rgba(244, 63, 94, 0.16) !important;
+    }
+    html.dark .text-rose-700,
+    html.dark .text-rose-800,
+    html.dark .text-rose-900 {
+      color: #fda4af !important;
+    }
+    html.dark .border-rose-200 {
+      border-color: rgba(244, 63, 94, 0.4) !important;
+    }
+    html.dark .bg-amber-50 {
+      background-color: rgba(245, 158, 11, 0.16) !important;
+    }
+    html.dark .text-amber-800 {
+      color: #fcd34d !important;
+    }
+    html.dark .border-amber-200 {
+      border-color: rgba(245, 158, 11, 0.4) !important;
+    }
+    html.dark .bg-blue-50 {
+      background-color: rgba(59, 130, 246, 0.16) !important;
+    }
+    html.dark .text-blue-700 {
+      color: #93c5fd !important;
+    }
+    html.dark .border-blue-200 {
+      border-color: rgba(59, 130, 246, 0.4) !important;
+    }
+    html.dark .bg-cyan-50 {
+      background-color: rgba(6, 182, 212, 0.16) !important;
+    }
+    html.dark .text-cyan-800 {
+      color: #67e8f9 !important;
+    }
+    html.dark .border-cyan-200 {
+      border-color: rgba(6, 182, 212, 0.4) !important;
+    }
+    html.dark .option-btn:hover:not(:disabled) {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    html.dark .sticky-bar {
+      background: rgba(15, 23, 42, 0.94) !important;
+      border-color: #334155 !important;
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <div id="app" class="max-w-4xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- Header -->
+    <header class="mb-6 flex flex-wrap items-center justify-between gap-3 bg-white/90 backdrop-blur border border-slate-200/80 rounded-2xl px-5 py-4 shadow-sm">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-700 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 100 18 9 9 0 000-18z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">اختبار محاكي: علوم الأرض والفضاء 1</h1>
+          <p class="text-xs sm:text-sm text-slate-500">جميع أسئلة الاختيار من متعدد وصح وخطأ فقط (186 سؤالاً)</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-theme-toggle" type="button" title="تبديل المظهر الداكن والفاتح"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition flex items-center gap-1.5">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label">داكن</span>
+        </button>
+        <div id="header-actions" class="flex items-center gap-2"></div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main id="main-content"></main>
+
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl fade-in border border-slate-200">
+      <h3 id="modal-title" class="text-lg font-bold text-slate-900 mb-2">تأكيد</h3>
+      <p id="modal-message" class="text-sm text-slate-600 mb-5 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="modal-cancel" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">إلغاء</button>
+        <button id="modal-confirm" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // COMPLETE QUESTION BANK FROM UPLOADED PDF (138 MCQ + 48 T/F = 186 TOTAL)
+    // =========================================================================
+    const CHAPTERS = [
+      { id: 1, title: "الفصل الأول: تطور الكون", short: "تطور الكون", color: "indigo" },
+      { id: 2, title: "الفصل الثاني: الميكانيكا السماوية", short: "الميكانيكا السماوية", color: "blue" },
+      { id: 3, title: "الفصل الثالث: المعادن", short: "المعادن", color: "emerald" },
+      { id: 4, title: "الفصل الرابع: الصخور", short: "الصخور", color: "amber" },
+      { id: 5, title: "الفصل الخامس: الصفائح الأرضية وآثارها", short: "الصفائح الأرضية", color: "cyan" },
+      { id: 6, title: "الفصل السادس: البراكين والزلازل", short: "البراكين والزلازل", color: "rose" }
+    ];
+
+    const QUESTION_BANK = [
+      // ===================== الفصل الأول: تطور الكون (19 MCQ) =====================
+      {
+        id: "c1-m1", chapter: 1, type: "mcq",
+        q: "يعني باستكشاف الفضاء والمهمات الفضائية:",
+        options: ["علم الفلك", "الفيزياء الفلكية", "علم الكون", "علوم الفضاء"],
+        answer: 3
+      },
+      {
+        id: "c1-m2", chapter: 1, type: "mcq",
+        q: "دراسة نشأة الكون وتطوره:",
+        options: ["علم الفلك", "الفيزياء الفلكية", "علم الكون", "علوم الفضاء"],
+        answer: 2
+      },
+      {
+        id: "c1-m3", chapter: 1, type: "mcq",
+        q: "مجال فرعي لعلم الفلك يستخدم قوانين الفيزياء لوصف التغير في طبيعة الأجرام السماوية وأنشطتها:",
+        options: ["علم الفلك", "الفيزياء الفلكية", "علم الكون", "علوم الفضاء"],
+        answer: 1
+      },
+      {
+        id: "c1-m4", chapter: 1, type: "mcq",
+        q: "العلم المعني بدراسة الأجرام السماوية:",
+        options: ["علم الفلك", "الفيزياء الفلكية", "علم الكون", "علوم الفضاء"],
+        answer: 0
+      },
+      {
+        id: "c1-m5", chapter: 1, type: "mcq",
+        q: "هي قوة خفية مجهولة المنشأ تشكل 65% من محتوى الكون:",
+        options: ["قانون هابل", "الطاقة المظلمة", "نظرية الانفجار العظيم", "التوازن الهيدروستاتيكي"],
+        answer: 1
+      },
+      {
+        id: "c1-m6", chapter: 1, type: "mcq",
+        q: "يستقر النجم عند موازنة قوة الجاذبية الداخلية بواسطة قوة الضغط الخارجية:",
+        options: ["قانون هابل", "الطاقة المظلمة", "نظرية الانفجار العظيم", "التوازن الهيدروستاتيكي"],
+        answer: 3
+      },
+      {
+        id: "c1-m7", chapter: 1, type: "mcq",
+        q: "عبارة عن مجموعات هائلة من النجوم والغاز والغبار المرتبطة ببعضها بفعل الجاذبية:",
+        options: ["المجرات", "السحب", "الكواكب", "النجوم"],
+        answer: 0
+      },
+      {
+        id: "c1-m8", chapter: 1, type: "mcq",
+        q: "عبارة عن جرم غازي متألق تتولد الطاقة في باطنه بواسطة تفاعلات الاندماج النووي:",
+        options: ["المجرة", "السحابة", "الكوكب", "النجم"],
+        answer: 3
+      },
+      {
+        id: "c1-m9", chapter: 1, type: "mcq",
+        q: "نجمان مرتبطان جاذبياً يدوران حول بعضهما البعض:",
+        options: ["النجوم المتلاصقة", "النجوم المزدوجة", "النجوم المرتبطة", "النجوم الثلاثية"],
+        answer: 1
+      },
+      {
+        id: "c1-m10", chapter: 1, type: "mcq",
+        q: "يتكون الوسط بين النجوم من .................... بكثافة مختلفة:",
+        options: ["الغاز", "الغبار", "أ و ب صحيحتان", "غير ذلك"],
+        answer: 2
+      },
+      {
+        id: "c1-m11", chapter: 1, type: "mcq",
+        q: "كرة ضخمة مضيئة من الغاز تتكون في معظمها من الهيدروجين والهيليوم:",
+        options: ["النجم", "السديم", "الكوكب", "المجرة"],
+        answer: 0
+      },
+      {
+        id: "c1-m12", chapter: 1, type: "mcq",
+        q: "سحب تتكون من جزيئات الهيدروجين والهيليوم:",
+        options: ["السحب الذرية", "السحب المتأينة", "السحب الجزيئية", "السحب الغبارية"],
+        answer: 2
+      },
+      {
+        id: "c1-m13", chapter: 1, type: "mcq",
+        q: "نجوم ذات قطر صغير ودرجات حرارة شديدة ولمعان منخفض:",
+        options: ["الأقزام البيضاء", "العمالقة الحمراء", "النيترونية", "المستعر الأعظم"],
+        answer: 0
+      },
+      {
+        id: "c1-m14", chapter: 1, type: "mcq",
+        q: "نجوم ذات كثافة عالية يبلغ قطرها المتبقي حوالي 16 كلم فقط وتدور بسرعة حول محورها:",
+        options: ["النجم النيتروني", "العمالقة الحمراء", "الأقزام البيضاء", "الثقوب السوداء"],
+        answer: 0
+      },
+      {
+        id: "c1-m15", chapter: 1, type: "mcq",
+        q: "جسم ذو كثافة هائلة وجاذبية قوية جداً ولا يمكن للمادة أو الإشعاع الهروب منه:",
+        options: ["الأقزام البيضاء", "العمالقة الحمراء", "الثقب الأسود", "القزم الأسود"],
+        answer: 2
+      },
+      {
+        id: "c1-m16", chapter: 1, type: "mcq",
+        q: "في مجرة درب التبانة تقع الشمس:",
+        options: ["على حافة ذراع الجبار", "بالقرب من نواة المجرة", "في هالة المجرة", "داخل نواة المجرة"],
+        answer: 0
+      },
+      {
+        id: "c1-m17", chapter: 1, type: "mcq",
+        q: "تقع النجوم الصغيرة في العمر في ...... المجرة:",
+        options: ["هالة", "ذراع", "قرص", "نواة"],
+        answer: 2
+      },
+      {
+        id: "c1-m18", chapter: 1, type: "mcq",
+        q: "أي النجوم هي الأسخن:",
+        options: ["النجوم الصفراء", "النجوم الزرقاء", "النجوم الحمراء", "النجوم البرتقالية"],
+        answer: 1
+      },
+      {
+        id: "c1-m19", chapter: 1, type: "mcq",
+        q: "ما أنواع المجرات الثلاثة:",
+        options: ["حلزوني، بيضاوية، دائرية", "حلزوني، بيضاوية، وغير منتظم", "دائرية، بيضاوية، وغير المنتظم", "كروية، منتظمة، حلزوني"],
+        answer: 1
+      },
+      // ===================== الفصل الأول: صح وخطأ (6 TF) =====================
+      {
+        id: "c1-t1", chapter: 1, type: "tf",
+        q: "الغاز الموجود في الوسط بين النجوم يحتوي في غالبيته على الهيدروجين والهيليوم.",
+        answer: true
+      },
+      {
+        id: "c1-t2", chapter: 1, type: "tf",
+        q: "عمر الكون يبلغ حوالي 13.8 مليار سنة تقريباً.",
+        answer: true
+      },
+      {
+        id: "c1-t3", chapter: 1, type: "tf",
+        q: "من أسباب تمدد الكون طاقة خفية مجهولة المنشأ تعرف بالطاقة المظلمة.",
+        answer: true
+      },
+      {
+        id: "c1-t4", chapter: 1, type: "tf",
+        q: "الجسيمات الأولية (الكواركات والليبتونات) هي وحدات البناء الأساسية للمادة.",
+        answer: true
+      },
+      {
+        id: "c1-t5", chapter: 1, type: "tf",
+        q: "تعتبر مجرة درب التبانة مجرة غير منتظمة الشكل.",
+        answer: false,
+        note: "التصحيح: حلزونية"
+      },
+      {
+        id: "c1-t6", chapter: 1, type: "tf",
+        q: "يستفاد من فهم نشأة الكون وتطوره فهم الظواهر الفيزيائية والكيميائية للكون.",
+        answer: true
+      },
+
+      // ===================== الفصل الثاني: الميكانيكا السماوية (22 MCQ) =====================
+      {
+        id: "c2-m1", chapter: 2, type: "mcq",
+        q: "أن الكواكب تدور حول الشمس في مدارات على شكل قطع ناقص وتقع الشمس في إحدى بؤرتيه، قانون:",
+        options: ["كبلر الأول", "كبلر الثاني", "كبلر الثالث", "الجذب لنيوتن"],
+        answer: 0
+      },
+      {
+        id: "c2-m2", chapter: 2, type: "mcq",
+        q: "أن قوة الجاذبية بين جسمين تتناسب طردياً مع كتلتهما وعكسياً مع مربع المسافة بينهما، قانون:",
+        options: ["كبلر الأول", "كبلر الثاني", "كبلر الثالث", "الجذب لنيوتن"],
+        answer: 3
+      },
+      {
+        id: "c2-m3", chapter: 2, type: "mcq",
+        q: "أن مربع مدة دورة الكوكب حول الشمس تتناسب مع مكعب نصف طول المحور الأكبر لمداره، قانون:",
+        options: ["كبلر الأول", "كبلر الثاني", "كبلر الثالث", "الجذب لنيوتن"],
+        answer: 2
+      },
+      {
+        id: "c2-m4", chapter: 2, type: "mcq",
+        q: "أن الخط الوهمي الواصل بين الكوكب والشمس يرسم مساحات متساوية في أزمنة متساوية، قانون:",
+        options: ["كبلر الأول", "كبلر الثاني", "كبلر الثالث", "الجذب لنيوتن"],
+        answer: 1
+      },
+      {
+        id: "c2-m5", chapter: 2, type: "mcq",
+        q: "هي أنظمة مصممة ومبنية للعمل في الفضاء تختلف أنواعها باختلاف مهامها:",
+        options: ["المركبات الفضائية", "الأقمار الصناعية", "محطات الفضاء", "محطات الفضاء"],
+        answer: 0
+      },
+      {
+        id: "c2-m6", chapter: 2, type: "mcq",
+        q: "هي مركبات صممت لتدور في مدارات حول الجرم السماوي ولها عدة وظائف بحسب مداراتها:",
+        options: ["المركبات الفضائية", "الأقمار الصناعية", "محطات الفضاء", "محطات الفضاء"],
+        answer: 1
+      },
+      {
+        id: "c2-m7", chapter: 2, type: "mcq",
+        q: "مدار يقع على مسافة 2000 إلى 35000 كيلو من سطح الأرض، هو المدار الأرضي:",
+        options: ["المنخفض", "المتوسط", "الثابت", "القطبي الأرضي"],
+        answer: 1
+      },
+      {
+        id: "c2-m8", chapter: 2, type: "mcq",
+        q: "مدار يقع على ارتفاع أقل من 2000 كيلو، هو المدار الأرضي:",
+        options: ["المنخفض", "المتوسط", "الثابت", "القطبي الأرضي"],
+        answer: 0
+      },
+      {
+        id: "c2-m9", chapter: 2, type: "mcq",
+        q: "مدار دائري يقع مباشرة فوق خط الاستواء على ارتفاع 35786 كيلو من سطح الأرض، يتحرك في اتجاه دوران الأرض بنفس سرعة دورانها، هو المدار الأرضي:",
+        options: ["المنخفض", "المتوسط", "الثابت", "القطبي الأرضي"],
+        answer: 2
+      },
+      {
+        id: "c2-m10", chapter: 2, type: "mcq",
+        q: "أقمار مراقبة الطقس وأقمار الاتصالات السلكية واللاسلكية والقنوات الفضائية تقع في المدار:",
+        options: ["المنخفض", "المتوسط", "الثابت", "القطبي الأرضي"],
+        answer: 2
+      },
+      {
+        id: "c2-m11", chapter: 2, type: "mcq",
+        q: "أقمار التنبؤ بالطقس والعواصف وحرائق الغابات والفيضانات تقع في المدار:",
+        options: ["المنخفض", "المتوسط", "الثابت", "القطبي الأرضي"],
+        answer: 3
+      },
+      {
+        id: "c2-m12", chapter: 2, type: "mcq",
+        q: "هي مركبة مصممة من عدة وحدات معملية ومعيشية يتناوب على العمل فيها رواد الفضاء لعدة أشهر:",
+        options: ["المركبات الفضائية", "الأقمار الصناعية", "محطات الفضاء", "محطات الفضاء"],
+        answer: 2
+      },
+      {
+        id: "c2-m13", chapter: 2, type: "mcq",
+        q: "تدور محطات الفضاء حول الأرض في المدار الأرضي:",
+        options: ["المنخفض", "المتوسط", "الثابت", "القطبي الأرضي"],
+        answer: 0
+      },
+      {
+        id: "c2-m14", chapter: 2, type: "mcq",
+        q: "هناك محطتان فضائيتان لإجراء التجارب والاختبارات والأبحاث، هي:",
+        options: ["الدولية والصينية", "الأمريكية والروسية", "العربية والإنجليزية", "العربية والأوروبية"],
+        answer: 0
+      },
+      {
+        id: "c2-m15", chapter: 2, type: "mcq",
+        q: "مركبات فضاء يقودها رواد فضاء ويقومون بعدة تجارب عبر معامل صممت لعدة أغراض وعند اكتمال مهمتهم يعودون إلى الأرض عن طريق نفس المركبة:",
+        options: ["مركبات مأهولة", "مركبات غير مأهولة", "أ، ب صحيحتان", "غير ذلك"],
+        answer: 0
+      },
+      {
+        id: "c2-m16", chapter: 2, type: "mcq",
+        q: "مركبات استطلاع، تقترب من الجرم سواء كان كوكباً، أو قمراً، أو كويكباً، أو مذنباً، وتأخذ له عدة صور:",
+        options: ["مركبات مأهولة", "مركبات غير مأهولة", "أ، ب صحيحتان", "غير ذلك"],
+        answer: 1
+      },
+      {
+        id: "c2-m17", chapter: 2, type: "mcq",
+        q: "تعاونت مدينة الملك عبد العزيز للعلوم والتقنية مع إدارة الفضاء الوطنية الصينية في مهمة:",
+        options: ["تشانج ليونار", "ديسكفري ج", "أرتميس", "ستاردست"],
+        answer: 0
+      },
+      {
+        id: "c2-m18", chapter: 2, type: "mcq",
+        q: "قانون يمكن منه إثبات أن سرعة الكوكب تتناسب عكسياً مع بعده عن الشمس:",
+        options: ["كبلر الأول", "كبلر الثاني", "كبلر الثالث", "الجذب لنيوتن"],
+        answer: 2
+      },
+      {
+        id: "c2-m19", chapter: 2, type: "mcq",
+        q: "لاستقبال البث التلفزيوني فإننا نحتاج إلى قمر صناعي:",
+        options: ["ثابت المدار للأرض", "منخفض المدار", "متوسط المدار", "قطبي المدار"],
+        answer: 0
+      },
+      {
+        id: "c2-m20", chapter: 2, type: "mcq",
+        q: "أول رائد فضاء هبط على أرض القمر هو:",
+        options: ["باز الدرين", "آن ماكلين", "نيل أرمسترونغ", "آلان شيبارد"],
+        answer: 2
+      },
+      {
+        id: "c2-m21", chapter: 2, type: "mcq",
+        q: "يمكن تطبيق قانون العام للجاذبية بين:",
+        options: ["الكواكب فقط", "أي جسمين", "الكواكب وأقمارها", "الأقمار الصناعية والأرض"],
+        answer: 1
+      },
+      {
+        id: "c2-m22", chapter: 2, type: "mcq",
+        q: "من الأمثلة على المركبات غير المأهولة:",
+        options: ["القمر الصناعي", "محطة الفضاء الدولية", "منظار هابل", "أ، ج صحيحتان"],
+        answer: 3
+      },
+
+      // ===================== الفصل الثالث: المعادن (29 MCQ) =====================
+      {
+        id: "c3-m1", chapter: 3, type: "mcq",
+        q: "مادة طبيعية صلبة غير عضوية لها مكونات كيميائية معينة وبناء بلوري محدد:",
+        options: ["السكر", "البلورة", "المعدن", "الألماس الصناعي"],
+        answer: 2
+      },
+      {
+        id: "c3-m2", chapter: 3, type: "mcq",
+        q: "جسم صلب تترتب فيه الذرات بنمط متكرر:",
+        options: ["السكر", "البلورة", "المعدن", "الألماس الصناعي"],
+        answer: 1
+      },
+      {
+        id: "c3-m3", chapter: 3, type: "mcq",
+        q: "مقياس قابلية المعدن للخدش:",
+        options: ["القساوة", "المخدش", "اللون", "البريق"],
+        answer: 0
+      },
+      {
+        id: "c3-m4", chapter: 3, type: "mcq",
+        q: "الكيفية التي يعكس بها المعدن الضوء الساقط على سطحه:",
+        options: ["القساوة", "المخدش", "اللون", "البريق"],
+        answer: 3
+      },
+      {
+        id: "c3-m5", chapter: 3, type: "mcq",
+        q: "المادة المصهورة التي تتكون وتتجمع تحت سطح الأرض:",
+        options: ["اللابة", "الصهارة", "البركان", "الماء"],
+        answer: 1
+      },
+      {
+        id: "c3-m6", chapter: 3, type: "mcq",
+        q: "يسمى المعدن الذي ينقسم بسهولة وبشكل متساوي في اتجاه واحد أو أكثر له:",
+        options: ["انكسار", "انفصام", "حطام", "جميع ما سبق"],
+        answer: 1
+      },
+      {
+        id: "c3-m7", chapter: 3, type: "mcq",
+        q: "يسمى المعدن الذي ينكسر بحواف خشنة متعرجة له:",
+        options: ["انكسار", "انفصام", "حطام", "جميع ما سبق"],
+        answer: 0
+      },
+      {
+        id: "c3-m8", chapter: 3, type: "mcq",
+        q: "لون مسحوق المعدن هو:",
+        options: ["القساوة", "المخدش", "اللون", "البريق"],
+        answer: 1
+      },
+      {
+        id: "c3-m9", chapter: 3, type: "mcq",
+        q: "مقياس الكثافة الأكثر استخداماً من الجيولوجي:",
+        options: ["المخدش", "القساوة", "اللون", "الوزن النوعي"],
+        answer: 3
+      },
+      {
+        id: "c3-m10", chapter: 3, type: "mcq",
+        q: "هو ملمس المعدن:",
+        options: ["النسيج", "القساوة", "اللون", "البريق"],
+        answer: 0
+      },
+      {
+        id: "c3-m11", chapter: 3, type: "mcq",
+        q: "من الصفات الخاصة للمعادن:",
+        options: ["الانكسار المزدوج", "الفوران", "المغناطيسية", "جميع ما سبق"],
+        answer: 3
+      },
+      {
+        id: "c3-m12", chapter: 3, type: "mcq",
+        q: "المعادن التي تحتوي على الأكسجين والسيليكون وعنصر آخر أو أكثر في الغالب تسمى:",
+        options: ["الأكاسيد", "السيليكات", "الكربونات", "الفوسفات"],
+        answer: 1
+      },
+      {
+        id: "c3-m13", chapter: 3, type: "mcq",
+        q: "يسمى إذا احتوى المعدن على مواد ذات قيمة يمكن تعدينها بحيث تكون مجدية اقتصادياً:",
+        options: ["خام", "نفط", "بترول", "جميع ما سبق"],
+        answer: 0
+      },
+      {
+        id: "c3-m14", chapter: 3, type: "mcq",
+        q: "معادن ثمينة ونادرة وجميلة فضلاً عن قساوتها ومقاومتها للخدش:",
+        options: ["الألماس الصناعي", "الأحجار الكريمة", "اللؤلؤ", "الأسمنت"],
+        answer: 1
+      },
+      {
+        id: "c3-m15", chapter: 3, type: "mcq",
+        q: "الحديد مصدره خام يسمى:",
+        options: ["الهيماتيت", "البوكسيت", "الألمنيت", "غير ذلك"],
+        answer: 0
+      },
+      {
+        id: "c3-m16", chapter: 3, type: "mcq",
+        q: "الألومنيوم مصدره خام يسمى:",
+        options: ["الهيماتيت", "البوكسيت", "الألمنيت", "غير ذلك"],
+        answer: 1
+      },
+      {
+        id: "c3-m17", chapter: 3, type: "mcq",
+        q: "من مناجم الخامات الاقتصادية في المملكة العربية السعودية:",
+        options: ["مهد الذهب", "الصخيبرات", "الحجار", "جميع ما سبق"],
+        answer: 3
+      },
+      {
+        id: "c3-m18", chapter: 3, type: "mcq",
+        q: "من مجموعات المعادن مجموعة الفوسفات، ومن الأمثلة عليها معدن:",
+        options: ["الأباتيت", "الهيماتيت", "الكالسيت", "الجبس"],
+        answer: 0
+      },
+      {
+        id: "c3-m19", chapter: 3, type: "mcq",
+        q: "ما الخاصية التي تؤدي إلى تكسر معدن الجالينا إلى مكعبات صغيرة:",
+        options: ["الكثافة", "القساوة", "البناء البلوري", "البريق"],
+        answer: 2
+      },
+      {
+        id: "c3-m20", chapter: 3, type: "mcq",
+        q: "ما الخاصية المستعملة في تصنيف المعادن إلى مجموعات منفردة:",
+        options: ["البناء الذري الداخلي", "أهرامات السيليكا", "المكونات الكيميائية", "الكثافة والقساوة"],
+        answer: 2
+      },
+      {
+        id: "c3-m21", chapter: 3, type: "mcq",
+        q: "أي المعادن الآتية لا يمكن تحديد مخدشه باستعمال صفيحة البورسلان:",
+        options: ["الهيماتيت", "الفلسبار", "الذهب", "الماجنيتيت"],
+        answer: 1
+      },
+      {
+        id: "c3-m22", chapter: 3, type: "mcq",
+        q: "أي العناصر الآتية أكثر شيوعاً في القشرة الأرضية:",
+        options: ["الصوديوم", "الحديد", "السيليكون", "الكربون"],
+        answer: 2
+      },
+      {
+        id: "c3-m23", chapter: 3, type: "mcq",
+        q: "المعدن السائد في الحجر الجيري هو الكالسيت فإلى أي مجموعة معدنية ينتمي:",
+        options: ["الأكاسيد", "الكربونات", "الكبريتات", "السيليكات"],
+        answer: 1
+      },
+      {
+        id: "c3-m24", chapter: 3, type: "mcq",
+        q: "أي معدن تتصاعد منه فقاعات غازية (فوران) عند ملامسته حمض الهيدروكلوريك:",
+        options: ["الكوارتز", "الجبس", "الكالسيت", "الفلوريت"],
+        answer: 2
+      },
+      {
+        id: "c3-m25", chapter: 3, type: "mcq",
+        q: "ما الخاصية التي تصف المصطلحات الآتية: باهت، حريري، شمعي، لؤلؤي، أرضي:",
+        options: ["البريق", "المخدش", "اللون", "الانفصام"],
+        answer: 0
+      },
+      {
+        id: "c3-m26", chapter: 3, type: "mcq",
+        q: "ماذا يتطلب المعدن لكي يعتبر خاماً:",
+        options: ["أن يكون شائعاً", "ألا يسبب إنتاجه تلوثاً", "أن يوجد بصورة تلقائية", "أن يحقق ربحاً"],
+        answer: 3
+      },
+      {
+        id: "c3-m27", chapter: 3, type: "mcq",
+        q: "أي العناصر الآتية ترتيبه الثاني من حيث وفرته في القشرة الأرضية:",
+        options: ["النيتروجين", "السيليكون", "الأكسجين", "الكربون"],
+        answer: 1
+      },
+      {
+        id: "c3-m28", chapter: 3, type: "mcq",
+        q: "أي الخصائص الآتية أكثر مصداقية لتعرف المعادن:",
+        options: ["اللون", "المخدش", "القساوة", "البريق"],
+        answer: 2
+      },
+      {
+        id: "c3-m29", chapter: 3, type: "mcq",
+        q: "التخطيط الجيد لإجراء تجربة لا يشترط بالضرورة وجود واحد من العناصر الآتية:",
+        options: ["التقنية", "تحديد المتغيرات", "صياغة الفرضيات", "جمع البيانات"],
+        answer: 0
+      },
+
+      // ===================== الفصل الرابع: الصخور (27 MCQ) =====================
+      {
+        id: "c4-m1", chapter: 4, type: "mcq",
+        q: "صهارة تتدفق على سطح الأرض:",
+        options: ["اللابة", "الصهارة", "البركان", "الماء"],
+        answer: 0
+      },
+      {
+        id: "c4-m2", chapter: 4, type: "mcq",
+        q: "عندما تبرد الصهارة أو اللابة وتتبلور المعادن تتكون:",
+        options: ["الصخور النارية", "الصخور الرسوبية", "الصخور المتحولة", "جميع ما سبق"],
+        answer: 0
+      },
+      {
+        id: "c4-m3", chapter: 4, type: "mcq",
+        q: "تتكون الصهارة من:",
+        options: ["صخور مصهورة", "غازات مذابة", "بلورات معدنية", "جميع ما سبق"],
+        answer: 3
+      },
+      {
+        id: "c4-m4", chapter: 4, type: "mcq",
+        q: "عملية انصهار بعض المعادن عند درجات حرارة منخفضة مع بقاء معادن أخرى صلبة:",
+        options: ["الانصهار الكلي", "الانصهار الجزئي", "التبلور الكلي", "التبلور الجزئي"],
+        answer: 1
+      },
+      {
+        id: "c4-m5", chapter: 4, type: "mcq",
+        q: "عملية تصلب بلورات المعادن وانفصالها:",
+        options: ["الانصهار الكلي", "الانصهار الجزئي", "التبلور الكلي", "التبلور الجزئي"],
+        answer: 3
+      },
+      {
+        id: "c4-m6", chapter: 4, type: "mcq",
+        q: "عمليات فيزيائية وكيميائية تؤدي إلى تماسك الرسوبيات وتكون صخر رسوبي:",
+        options: ["التراص", "السمنتة", "التصخّر", "التطبق"],
+        answer: 2
+      },
+      {
+        id: "c4-m7", chapter: 4, type: "mcq",
+        q: "ما أول المعادن التي تتكون عندما تبرد الصهارة؟",
+        options: ["الكوارتز", "المايكا", "الفلسبار البوتاسي", "الأوليفين"],
+        answer: 3
+      },
+      {
+        id: "c4-m8", chapter: 4, type: "mcq",
+        q: "أي أنواع الصهارة تحتوي كمية أكبر من السيليكا؟",
+        options: ["البازلتية", "الأندزيتية", "الريولايتية", "البيردويتية"],
+        answer: 2
+      },
+      {
+        id: "c4-m9", chapter: 4, type: "mcq",
+        q: "أي العوامل الآتية لا يؤثر في تكون الصهارة؟",
+        options: ["الحجم", "درجة الحرارة", "الضغط", "المكونات المعدنية"],
+        answer: 0
+      },
+      {
+        id: "c4-m10", chapter: 4, type: "mcq",
+        q: "أي الصخور السطحية الآتية لها مكونات الديوريت نفسها؟",
+        options: ["الريولايت", "البازلت", "الأوبسيديان", "الأنديزيت"],
+        answer: 3
+      },
+      {
+        id: "c4-m11", chapter: 4, type: "mcq",
+        q: "أي أنواع الصخور فوق القاعدية تحتوي أحياناً على الألماس؟",
+        options: ["البيجماتيت", "الكمبرليت", "الجرانيت", "الريولايت"],
+        answer: 1
+      },
+      {
+        id: "c4-m12", chapter: 4, type: "mcq",
+        q: "لمعدلات التبريد السريعة أثر في حجم البلورات في الصخور النارية، حيث تكون:",
+        options: ["بلورات صغيرة", "بلورات فاتحة", "بلورات كبيرة", "بلورات داكنة"],
+        answer: 0
+      },
+      {
+        id: "c4-m13", chapter: 4, type: "mcq",
+        q: "ما المصطلح الذي يصف الصخور النارية التي تتبلور داخل الأرض؟",
+        options: ["اللابة", "الصهارة", "الجوفية", "السطحية"],
+        answer: 2
+      },
+      {
+        id: "c4-m14", chapter: 4, type: "mcq",
+        q: "أي المعدنين أكثر شيوعاً في الجرانيت؟",
+        options: ["الكوارتز والفلسبار", "الأوليفين والبيروكسين", "الفلسبار وأمفيبول", "الكوارتز والأوليفين"],
+        answer: 3
+      },
+      {
+        id: "c4-m15", chapter: 4, type: "mcq",
+        q: "ما الراسب الفتاتي الذي حجم حبيباته أصغر فيما يأتي؟",
+        options: ["الرمل", "الطين", "الحصى", "حجر الطمي"],
+        answer: 1
+      },
+      {
+        id: "c4-m16", chapter: 4, type: "mcq",
+        q: "ما الصخر الفتاتي الخشن الحبيبات الذي يحوي قطعاً مدببة؟",
+        options: ["الحجر الجيري", "الحجر الرملي", "الكونجلوميرات", "البريشيا"],
+        answer: 3
+      },
+      {
+        id: "c4-m17", chapter: 4, type: "mcq",
+        q: "ما الصخر الحيوي الكيميائي الذي يحوي أحافير؟",
+        options: ["الصوان", "الحجر الجيري", "الحجر الرملي", "البريشيا"],
+        answer: 1
+      },
+      {
+        id: "c4-m18", chapter: 4, type: "mcq",
+        q: "أي مما يأتي ليس من عوامل التحول؟",
+        options: ["التصخر", "الحرارة", "المحاليل الحرارية المائية", "الضغط"],
+        answer: 0
+      },
+      {
+        id: "c4-m19", chapter: 4, type: "mcq",
+        q: "أي مما يأتي تتوقع أن تكون مساميته أكبر؟",
+        options: ["الحجر الرملي", "الحجر الجيري", "النايس", "الكوارتزيت"],
+        answer: 0
+      },
+      {
+        id: "c4-m20", chapter: 4, type: "mcq",
+        q: "أي عوامل التعرية ينقل عادة فتاتاً بحجم حبيبات الرمل أو أقل من ذلك فقط؟",
+        options: ["الانزلاقات الأرضية", "الجليديات", "الماء", "الرياح"],
+        answer: 3
+      },
+      {
+        id: "c4-m21", chapter: 4, type: "mcq",
+        q: "أي العمليات مسؤولة عن إذابة ونقل المواد من مكان إلى آخر؟",
+        options: ["التجوية", "الترسيب", "التعرية", "السمنتة"],
+        answer: 2
+      },
+      {
+        id: "c4-m22", chapter: 4, type: "mcq",
+        q: "أي المواد الآتية أكثر وفرة في الصهارة، ولها تأثير كبير في خصائصها؟",
+        options: ["O", "Ca", "Al", "SiO2"],
+        answer: 3
+      },
+      {
+        id: "c4-m23", chapter: 4, type: "mcq",
+        q: "ما العملية التي تصف انتقال بلورات المعادن وانفصالها عن الصهارة؟",
+        options: ["الانصهار الجزئي", "الممال الحراري", "التبلور الجزئي", "الانفصال الجزئي"],
+        answer: 2
+      },
+      {
+        id: "c4-m24", chapter: 4, type: "mcq",
+        q: "أي الخصائص الآتية لا تستعمل في تعرف المعادن؟",
+        options: ["القساوة", "اللون", "الكثافة", "الحجم"],
+        answer: 3
+      },
+      {
+        id: "c4-m25", chapter: 4, type: "mcq",
+        q: "ما الاسم الشائع لـ NaCl؟",
+        options: ["ملح الطعام", "سكر", "ماء", "كلور طبيعي"],
+        answer: 0
+      },
+      {
+        id: "c4-m26", chapter: 4, type: "mcq",
+        q: "ما الخطوة الأولى التي تبدأ بها عملية تغير الرسوبيات إلى صخور رسوبية؟",
+        options: ["التطبق", "الدفن", "السمنتة", "التراص"],
+        answer: 1
+      },
+      {
+        id: "c4-m27", chapter: 4, type: "mcq",
+        q: "ما الصخور المتحولة المكونة من معادن ذات بلورات كتلية الشكل؟",
+        options: ["المتورقة", "غير المتورقة", "النايس", "الشيست"],
+        answer: 1
+      },
+      // ===================== الفصل الرابع: صح وخطأ (16 TF) =====================
+      {
+        id: "c4-t1", chapter: 4, type: "tf",
+        q: "تكون بلورات الصخور الجوفية كبيرة ترى بالعين المجردة.",
+        answer: true
+      },
+      {
+        id: "c4-t2", chapter: 4, type: "tf",
+        q: "تشكل الصهارة التي تبرد وتتبلور فوق سطح الأرض هي الصخور السطحية.",
+        answer: true
+      },
+      {
+        id: "c4-t3", chapter: 4, type: "tf",
+        q: "الصخور البازلتية لونها غامق ومحتواها من السيليكا كثير.",
+        answer: false,
+        note: "التصحيح: قليل"
+      },
+      {
+        id: "c4-t4", chapter: 4, type: "tf",
+        q: "الصخور الجرانيتية غامقة اللون ومحتواها من السيليكا كثير.",
+        answer: false,
+        note: "التصحيح: فاتحة"
+      },
+      {
+        id: "c4-t5", chapter: 4, type: "tf",
+        q: "تسمى الصخور النارية الغنية بالحديد صخور فوق قاعدية.",
+        answer: true
+      },
+      {
+        id: "c4-t6", chapter: 4, type: "tf",
+        q: "النسيج هو حجم البلورات التي تتكون منها الصخور.",
+        answer: true
+      },
+      {
+        id: "c4-t7", chapter: 4, type: "tf",
+        q: "النسيج البورفيري يتميز بوجود بلورات كبيرة واضحة المعالم محاطة ببلورات صغيرة.",
+        answer: true
+      },
+      {
+        id: "c4-t8", chapter: 4, type: "tf",
+        q: "التجوية تعني عملية إزالة الرسوبيات ونقلها.",
+        answer: false,
+        note: "التصحيح: التعرية"
+      },
+      {
+        id: "c4-t9", chapter: 4, type: "tf",
+        q: "التجوية الكيميائية تنفصل فيها الحبيبات أو البلورات الأكثر مقاومة عن الصخر.",
+        answer: false,
+        note: "التصحيح: الفيزيائية"
+      },
+      {
+        id: "c4-t10", chapter: 4, type: "tf",
+        q: "أكثر عوامل التعرية تأثيراً في المملكة العربية السعودية هي الرياح.",
+        answer: true
+      },
+      {
+        id: "c4-t11", chapter: 4, type: "tf",
+        q: "السمنتة تقارب حبيبات الرسوبيات بسبب الضغط الناتج عن وزن الرسوبيات التي تعلوها.",
+        answer: false,
+        note: "التصحيح: التراص"
+      },
+      {
+        id: "c4-t12", chapter: 4, type: "tf",
+        q: "تترسب الرسوبيات في تموجات صغيرة بفعل الرياح أو الأمواج أو المياه هي علامات النيم.",
+        answer: true
+      },
+      {
+        id: "c4-t13", chapter: 4, type: "tf",
+        q: "أكثر أنواع الصخور الرسوبية شيوعاً هي الصخور الرسوبية الفتاتية.",
+        answer: true
+      },
+      {
+        id: "c4-t14", chapter: 4, type: "tf",
+        q: "تتكون الصخور الرسوبية الكيميائية الحيوية من بقايا مخلوقات حية كانت في الماضي.",
+        answer: true
+      },
+      {
+        id: "c4-t15", chapter: 4, type: "tf",
+        q: "تتميز الصخور المتحولة غير المتورقة بوجود المعادن في صفائح وأحزمة (خطوط).",
+        answer: false,
+        note: "التصحيح: المتورقة"
+      },
+      {
+        id: "c4-t16", chapter: 4, type: "tf",
+        q: "يتغير أي صخر إلى صخر آخر وتسمى عملية التغير وإعادة التشكل دورة الصخر.",
+        answer: true
+      },
+
+      // ===================== الفصل الخامس: الصفائح الأرضية وآثارها (18 MCQ) =====================
+      {
+        id: "c5-m1", chapter: 5, type: "mcq",
+        q: "أول من اقترح فكرة حركة القارات العالم الألماني:",
+        options: ["أبراهام أورتيليوس", "ألفريد فاجنر", "رسامي الخرائط", "تشارلز رختر"],
+        answer: 1
+      },
+      {
+        id: "c5-m2", chapter: 5, type: "mcq",
+        q: "كانت القارات مجتمعة معاً في قارة واحدة ضخمة هي أم القارات وهي تسمى:",
+        options: ["لوراسيا", "جندوانا", "بانجيا", "أ+ب صحيحتان"],
+        answer: 2
+      },
+      {
+        id: "c5-m3", chapter: 5, type: "mcq",
+        q: "من أدلة فاجنر على الانجراف القاري:",
+        options: ["التكوينات الصخرية", "الأحافير", "المناخ القديم", "جميع ما سبق"],
+        answer: 3
+      },
+      {
+        id: "c5-m4", chapter: 5, type: "mcq",
+        q: "اعتبر فاجنر وجود طبقة من .......... في القارة القطبية الجنوبية دليلاً على أن القارة القطبية الجنوبية كانت تقع على خط الاستواء أو قريبة منه في الزمن البعيد:",
+        options: ["الفحم الحجري", "الحديد", "النيكل", "ب+ج صحيحتان"],
+        answer: 0
+      },
+      {
+        id: "c5-m5", chapter: 5, type: "mcq",
+        q: "جهاز قياس المغناطيسية يستعمل لدراسة:",
+        options: ["قوة الزلازل", "مكونات الصخور", "صلابة الصخور", "قاع المحيط"],
+        answer: 3
+      },
+      {
+        id: "c5-m6", chapter: 5, type: "mcq",
+        q: "جهاز يستعمل الموجات الصوتية لتحديد المسافات عن طريق قياس الزمن الذي تستغرقه هذه الموجات المرسلة من السفينة إلى قاع البحر حتى ارتدادها عنه وعودتها إلى السفينة:",
+        options: ["السونار", "الرادار", "الراديو", "جميع ما سبق"],
+        answer: 0
+      },
+      {
+        id: "c5-m7", chapter: 5, type: "mcq",
+        q: "من أجزاء الأرض ما يلي:",
+        options: ["القشرة", "الستار", "اللُب", "جميع ما سبق"],
+        answer: 3
+      },
+      {
+        id: "c5-m8", chapter: 5, type: "mcq",
+        q: "المناطق التي تبتعد عندها الصفائح بعضها عن بعض، تسمى الحدود:",
+        options: ["المتباعدة", "المتقاربة", "التحويلية", "الجانبية"],
+        answer: 0
+      },
+      {
+        id: "c5-m9", chapter: 5, type: "mcq",
+        q: "عندما تبدأ القشرة القارية في الانفصال إلى أجزاء طولية تتشكل:",
+        options: ["الزلازل", "البراكين", "حفرة الانهدام", "الفيضانات"],
+        answer: 2
+      },
+      {
+        id: "c5-m10", chapter: 5, type: "mcq",
+        q: "عندما تصطدم صفيحتان معاً فإن الصفيحة الأكبر كثافة تغوص تحت الأقل كثافة، وتسمى هذه العملية:",
+        options: ["الانغماس", "الجمع", "الطرح", "الانصهار الجزئي"],
+        answer: 2
+      },
+      {
+        id: "c5-m11", chapter: 5, type: "mcq",
+        q: "أي أنواع الحدود الصفائحية لا تتكون قشرة جديدة ولا تستهلك بل تتشوه أو تتكسر على طول حدودها:",
+        options: ["المتباعدة", "المتقاربة", "التحويلية", "جميع ما سبق"],
+        answer: 2
+      },
+      {
+        id: "c5-m12", chapter: 5, type: "mcq",
+        q: "ما عمر القشرة المحيطية عموماً؟",
+        options: ["لها عمر القشرة القارية نفسه", "أحدث من القشرة القارية", "أقدم من القشرة القارية", "لم يحدد العلم عمرها"],
+        answer: 1
+      },
+      {
+        id: "c5-m13", chapter: 5, type: "mcq",
+        q: "ما المنطقة التي يحيط بها حزام النار الكبير؟",
+        options: ["المحيط الأطلسي", "قارة أمريكا الشمالية", "البحر المتوسط", "المحيط الهادي"],
+        answer: 3
+      },
+      {
+        id: "c5-m14", chapter: 5, type: "mcq",
+        q: "ما الدليل على انجراف القارات الذي لم يستعمله فاجنر في دعم فرضيته؟",
+        options: ["طبقات الفحم في أمريكا", "أحافير الحيوانات التي تعيش على اليابسة", "رسوبيات جليدية", "بيانات المغناطيسية القديمة"],
+        answer: 3
+      },
+      {
+        id: "c5-m15", chapter: 5, type: "mcq",
+        q: "ما اسم العملية التي تُطلق على إنتاج قاع محيط جديد باستمرار؟",
+        options: ["انجراف القارات", "البقع الساخنة", "توسع قاع المحيط", "الطرح"],
+        answer: 2
+      },
+      {
+        id: "c5-m16", chapter: 5, type: "mcq",
+        q: "يؤدي وزن الصفيحة الغاطسة إلى جرّ طرفها إلى نطاق الطرح. ما اسم هذه العملية؟",
+        options: ["السحب عند ظهر المحيط", "الدفع عند ظهر المحيط", "سحب الصفيحة", "دفع الصفيحة"],
+        answer: 2
+      },
+      {
+        id: "c5-m17", chapter: 5, type: "mcq",
+        q: "من المعالم التي لا توجد عند الحدود المتقاربة:",
+        options: ["ظهر المحيط", "سلسلة جبال مطوية", "أخدود بحري عميق", "قوس جزر بركاني"],
+        answer: 0
+      },
+      {
+        id: "c5-m18", chapter: 5, type: "mcq",
+        q: "تؤدي عملية طرح صفيحة محيطية تحت صفيحة أخرى إلى تكون:",
+        options: ["أخدود بحري عميق", "حفرة انهدام", "الثورة المغناطيسية", "قشرة محيطية جديدة"],
+        answer: 0
+      },
+      // ===================== الفصل الخامس: صح وخطأ (11 TF) =====================
+      {
+        id: "c5-t1", chapter: 5, type: "tf",
+        q: "تدل جيولوجية القارات وأشكالها على أنها كانت متصلة معاً يوماً ما.",
+        answer: true
+      },
+      {
+        id: "c5-t2", chapter: 5, type: "tf",
+        q: "اقترح أبراهام أورتيليوس أن القارتين الأمريكيتين قد انفصلت عن قارتي آسيا وأستراليا.",
+        answer: false,
+        note: "التصحيح: أوروبا وأفريقيا"
+      },
+      {
+        id: "c5-t3", chapter: 5, type: "tf",
+        q: "أول من اقترح فكرة حركة القارات العالم الألماني ألفريد فاجنر.",
+        answer: true
+      },
+      {
+        id: "c5-t4", chapter: 5, type: "tf",
+        q: "تُعد الترسبات الجليدية الموجودة في إفريقيا والهند وأستراليا دليلاً على انجراف القارات.",
+        answer: true
+      },
+      {
+        id: "c5-t5", chapter: 5, type: "tf",
+        q: "لم تقبل فكرة الانجراف القاري لأنها لم تُفسر كيفية حركة القارات وما يسبب حركتها.",
+        answer: true
+      },
+      {
+        id: "c5-t6", chapter: 5, type: "tf",
+        q: "يُستعمل جهاز قياس المغناطيسية لدراسة كمية المعادن في الصخور.",
+        answer: false,
+        note: "التصحيح: قاع المحيط"
+      },
+      {
+        id: "c5-t7", chapter: 5, type: "tf",
+        q: "تُعتبر جبال الأنديز أطول سلسلة جبلية على كوكب الأرض.",
+        answer: false,
+        note: "التصحيح: ظهر المحيط"
+      },
+      {
+        id: "c5-t8", chapter: 5, type: "tf",
+        q: "لُب الأرض الداخلي يكون في حالة سائلة ويتكون معظمه من الحديد والنيكل.",
+        answer: false,
+        note: "التصحيح: الخارجي"
+      },
+      {
+        id: "c5-t9", chapter: 5, type: "tf",
+        q: "القشرة المحيطية الجديدة تتشكل عند ظهر المحيطات وتُستهلك عند الأخاديد البحرية.",
+        answer: true
+      },
+      {
+        id: "c5-t10", chapter: 5, type: "tf",
+        q: "الصفائح الأرضية تعني القشرة القارية والقشرة المحيطية.",
+        answer: true
+      },
+      {
+        id: "c5-t11", chapter: 5, type: "tf",
+        q: "تيارات الحمل هي المسؤولة عن حركة الصفائح الأرضية.",
+        answer: true
+      },
+
+      // ===================== الفصل السادس: البراكين والزلازل (23 MCQ) =====================
+      {
+        id: "c6-m1", chapter: 6, type: "mcq",
+        q: "جميع العمليات المصاحبة لخروج الصهارة والسوائل الساخنة والغازات من سطح الأرض:",
+        options: ["اللابة", "النشاط البركاني", "الانفجارات", "الدمار"],
+        answer: 1
+      },
+      {
+        id: "c6-m2", chapter: 6, type: "mcq",
+        q: "هو الحزام الكبير الذي تتشكل فيه البراكين ويُعرف أحياناً بحلقة النار، حزام:",
+        options: ["المحيط الهادي", "حوض البحر المتوسط", "البحر الأحمر", "المحيط الأطلسي"],
+        answer: 0
+      },
+      {
+        id: "c6-m3", chapter: 6, type: "mcq",
+        q: "مناطق ساخنة في ستار الأرض حيث يصعد عمود الصهارة ذات درجة حرارة عالية باتجاه سطح الأرض:",
+        options: ["البقع الساخنة", "اللابة", "الصهارة", "الحمم البركانية"],
+        answer: 0
+      },
+      {
+        id: "c6-m4", chapter: 6, type: "mcq",
+        q: "تتكون من بقع ساخنة تحت القشرة القارية وتتدفق عبر كسور طويلة في قشرة الأرض:",
+        options: ["السبخات الملحية", "البراكين المحيطية", "الجبال والأودية", "طفوح البازلت"],
+        answer: 3
+      },
+      {
+        id: "c6-m5", chapter: 6, type: "mcq",
+        q: "يتركب البركان من:",
+        options: ["الفوهة", "القناة", "حجرة الصهارة", "جميع ما سبق"],
+        answer: 3
+      },
+      {
+        id: "c6-m6", chapter: 6, type: "mcq",
+        q: "من أنواع البراكين:",
+        options: ["الدرعية", "المخروطية", "المركبة", "جميع ما سبق"],
+        answer: 3
+      },
+      {
+        id: "c6-m7", chapter: 6, type: "mcq",
+        q: "تتكون من طبقات مكونة من قطع لابة متصلبة في أثناء ثورانات عنيفة متعاقبة، هي براكين:",
+        options: ["الدرعية", "المخروطية", "المركبة", "جميع ما سبق"],
+        answer: 2
+      },
+      {
+        id: "c6-m8", chapter: 6, type: "mcq",
+        q: "من العوامل التي تتحكم في مكونات الصهارة:",
+        options: ["الضغط", "الحرارة", "الرطوبة", "أ+ب صحيحتان"],
+        answer: 3
+      },
+      {
+        id: "c6-m9", chapter: 6, type: "mcq",
+        q: "من أنواع الصهارة:",
+        options: ["بازلتية", "أنديزيتية", "ريوليتية", "جميع ما سبق"],
+        answer: 3
+      },
+      {
+        id: "c6-m10", chapter: 6, type: "mcq",
+        q: "من أنواع الأمواج الزلزالية:",
+        options: ["الأولية", "الثانوية", "السطحية", "جميع ما سبق"],
+        answer: 3
+      },
+      {
+        id: "c6-m11", chapter: 6, type: "mcq",
+        q: "آخر الأمواج الزلزالية وصولاً إلى محطة رصد الزلازل وهي أبطؤها:",
+        options: ["الأولية", "الثانوية", "السطحية", "جميع ما سبق"],
+        answer: 2
+      },
+      {
+        id: "c6-m12", chapter: 6, type: "mcq",
+        q: "تبلغ قوة الزلزال أكبر ما يمكن في:",
+        options: ["المركز السطحي للزلزال", "بؤرة الزلزال", "صدع الزلزال", "قشرة الأرض"],
+        answer: 1
+      },
+      {
+        id: "c6-m13", chapter: 6, type: "mcq",
+        q: "السجل الذي يتم الحصول عليه من جهاز مقياس الزلازل يسمى:",
+        options: ["السيزمومتر", "السيزموجرام", "مقياس رختر", "ميركالي المعدل"],
+        answer: 1
+      },
+      {
+        id: "c6-m14", chapter: 6, type: "mcq",
+        q: "يتم وصف حجم الزلزال بناءً على مقدار الضرر الذي أحدثه الزلزال، بواسطة جهاز يُسمى:",
+        options: ["ميركالي المعدل", "العزم الزلزالي", "مقياس رختر", "السيزمومتر"],
+        answer: 0
+      },
+      {
+        id: "c6-m15", chapter: 6, type: "mcq",
+        q: "حركة محيطية كبيرة تتولد بفعل حركات رأسية لقاع البحر في أثناء حدوث زلزال:",
+        options: ["انهيار اليابسة", "تسونامي", "الفجوات الزلزالية", "تراكم الجهد"],
+        answer: 1
+      },
+      {
+        id: "c6-m16", chapter: 6, type: "mcq",
+        q: "أي المواد الجيولوجية الآتية لها قابلية للتسييل أكبر ما يمكن عند مرور أمواج زلزالية فيها؟",
+        options: ["الجرانيت", "الصخر المتحول", "التربة والرسوبيات المفككة", "اللابة"],
+        answer: 2
+      },
+      {
+        id: "c6-m17", chapter: 6, type: "mcq",
+        q: "ما نوع البركان الذي يمثل أكبر خطر على الإنسان والبيئة؟",
+        options: ["الدرعي", "المركب", "المخروطي", "الطفوح"],
+        answer: 1
+      },
+      {
+        id: "c6-m18", chapter: 6, type: "mcq",
+        q: "كيف يؤثر زيادة الضغط المحصور في درجة انصهار الصخور؟",
+        options: ["تزداد درجة الانصهار", "تقل درجة الانصهار", "تثبت درجة الانصهار", "يزداد الانصهار ثم تقل"],
+        answer: 1
+      },
+      {
+        id: "c6-m19", chapter: 6, type: "mcq",
+        q: "ما العامل الذي لا يؤثر في تشكل الصهارة؟",
+        options: ["الزمن", "درجة الحرارة", "الضغط", "المياه"],
+        answer: 0
+      },
+      {
+        id: "c6-m20", chapter: 6, type: "mcq",
+        q: "ما نوع الموجات الزلزالية التي تخترق اللب الخارجي للأرض؟",
+        options: ["الموجات الثانوية", "الموجات السطحية", "الموجات الأولية", "الموجات الأولية والثانوية"],
+        answer: 2
+      },
+      {
+        id: "c6-m21", chapter: 6, type: "mcq",
+        q: "ماذا تسمى أجزاء الصدع النشط التي لم تتعرض لزلازل كبيرة منذ فترة طويلة من الزمن؟",
+        options: ["الفجوات الزلزالية", "تسييل التربة", "الزلازل الكامنة", "التسونامي"],
+        answer: 0
+      },
+      {
+        id: "c6-m22", chapter: 6, type: "mcq",
+        q: "لتحديد موقع الزلزال نحتاج إلى معرفة موقع:",
+        options: ["محطة زلزالية واحدة", "محطتين زلزاليتين على الأقل", "3 محطات زلزالية على الأقل", "5 محطات زلزالية على الأقل"],
+        answer: 2
+      },
+      {
+        id: "c6-m23", chapter: 6, type: "mcq",
+        q: "ما المقياس الذي يستعمل في قياس شدة الزلازل؟",
+        options: ["رختر", "مقياس العزم الزلزالي", "مقياس ميركالي المعدل", "السيزموجرام"],
+        answer: 2
+      },
+      // ===================== الفصل السادس: صح وخطأ (15 TF) =====================
+      {
+        id: "c6-t1", chapter: 6, type: "tf",
+        q: "تتوزع البراكين على سطح الأرض بصورة عشوائية.",
+        answer: false,
+        note: "التصحيح: في مناطق حدود الصفائح"
+      },
+      {
+        id: "c6-t2", chapter: 6, type: "tf",
+        q: "تحدث غالباً البراكين في مناطق معينة وهي حدود الصفائح الأرضية.",
+        answer: true
+      },
+      {
+        id: "c6-t3", chapter: 6, type: "tf",
+        q: "حزام حوض البحر المتوسط هو الحزام الكبير ويُعرف أحياناً بحلقة النار.",
+        answer: false,
+        note: "التصحيح: المحيط الهادئ"
+      },
+      {
+        id: "c6-t4", chapter: 6, type: "tf",
+        q: "تأخذ اللابة عند ظهور المحيطات شكل وسائد ضخمة تُعرف بوسائد اللابة.",
+        answer: true
+      },
+      {
+        id: "c6-t5", chapter: 6, type: "tf",
+        q: "تتشكل الفوهة البركانية المنهارة نتيجة انهيار قمة البركان أو جوانبيه بعد خروج الصهارة.",
+        answer: true
+      },
+      {
+        id: "c6-t6", chapter: 6, type: "tf",
+        q: "تُعتبر البراكين المخروطية براكين هادئة أثناء ثورانها.",
+        answer: false
+      },
+      {
+        id: "c6-t7", chapter: 6, type: "tf",
+        q: "تنصهر معظم الصخور ضمن مدى من درجات الحرارة يتراوح بين 80 إلى 120 درجة.",
+        answer: false,
+        note: "التصحيح: 800 إلى 1200 درجة"
+      },
+      {
+        id: "c6-t8", chapter: 6, type: "tf",
+        q: "قد يشكل الرماد البركاني خطراً على الطائرات ويمكن أن يُغير حالة الطقس.",
+        answer: true
+      },
+      {
+        id: "c6-t9", chapter: 6, type: "tf",
+        q: "تبلغ قوة الزلزال أكبر ما يمكن في بؤرة الزلزال.",
+        answer: true
+      },
+      {
+        id: "c6-t10", chapter: 6, type: "tf",
+        q: "اللب الخارجي للأرض يتكون معظمه من مصهور الحديد والنيكل.",
+        answer: true
+      },
+      {
+        id: "c6-t11", chapter: 6, type: "tf",
+        q: "يُعتبر مقياس رختر مقياس عددي يقيس قوة الزلازل.",
+        answer: true
+      },
+      {
+        id: "c6-t12", chapter: 6, type: "tf",
+        q: "سعة الموجة الزلزالية هي ارتفاع الموجة الزلزالية الأصغر في مقياس رختر.",
+        answer: false,
+        note: "التصحيح: الأكبر"
+      },
+      {
+        id: "c6-t13", chapter: 6, type: "tf",
+        q: "شدة الزلزال تعني مقياس الدمار الذي أحدثه الزلزال.",
+        answer: true
+      },
+      {
+        id: "c6-t14", chapter: 6, type: "tf",
+        q: "يستعمل العلماء السيزموجرام في معرفة زمن حدوث الزلزال في البؤرة بدقة.",
+        answer: true
+      },
+      {
+        id: "c6-t15", chapter: 6, type: "tf",
+        q: "يعتمد توقع الزلازل على التاريخ الزلزالي وقياس الجهود المتراكمة في الصخور.",
+        answer: true
+      }
+    ];
+
+    const AR_LETTERS = ["أ", "ب", "ج", "د"];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    const state = {
+      view: "setup", // "setup" | "quiz" | "results"
+      selectedChapters: new Set([1, 2, 3, 4, 5, 6]),
+      questionTypeFilter: "all", // "all" | "mcq" | "tf"
+      feedbackMode: "instant", // "instant" | "exam"
+      quizQuestions: [],
+      currentIndex: 0,
+      userAnswers: {}, // { questionId: number | boolean }
+      attemptNumber: 1,
+      startTime: null,
+      endTime: null,
+      timerInterval: null,
+      reviewFilter: "all", // "all" | "wrong" | "correct"
+      history: [],
+      theme: "light"
+    };
+
+    try {
+      const savedTheme = localStorage.getItem("earth_space_quiz_theme_v1");
+      if (savedTheme === "dark" || savedTheme === "light") state.theme = savedTheme;
+    } catch (e) {}
+
+    function applyTheme() {
+      const isDark = state.theme === "dark";
+      document.documentElement.classList.toggle("dark", isDark);
+      const icon = document.getElementById("theme-icon");
+      const label = document.getElementById("theme-label");
+      if (icon) icon.textContent = isDark ? "☀️" : "🌙";
+      if (label) label.textContent = isDark ? "فاتح" : "داكن";
+    }
+
+    document.getElementById("btn-theme-toggle").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      try {
+        localStorage.setItem("earth_space_quiz_theme_v1", state.theme);
+      } catch (e) {}
+      applyTheme();
+    });
+
+    // Load saved attempt history safely
+    try {
+      const saved = localStorage.getItem("earth_space_quiz_history_v1");
+      if (saved) state.history = JSON.parse(saved);
+      const savedAttempt = localStorage.getItem("earth_space_quiz_attempt_v1");
+      if (savedAttempt) state.attemptNumber = Math.max(1, parseInt(savedAttempt, 10) || 1);
+    } catch (e) {
+      state.history = [];
+    }
+
+    function saveHistory() {
+      try {
+        localStorage.setItem("earth_space_quiz_history_v1", JSON.stringify(state.history.slice(0, 10)));
+        localStorage.setItem("earth_space_quiz_attempt_v1", String(state.attemptNumber));
+      } catch (e) {}
+    }
+
+    // Fisher-Yates shuffle
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getFilteredQuestions() {
+      return QUESTION_BANK.filter(q => {
+        if (!state.selectedChapters.has(q.chapter)) return false;
+        if (state.questionTypeFilter !== "all" && q.type !== state.questionTypeFilter) return false;
+        return true;
+      });
+    }
+
+    function formatDuration(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const min = Math.floor(totalSec / 60);
+      const sec = totalSec % 60;
+      return `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.startTime = Date.now();
+    }
+
+    // Modal helper (replaces confirm/alert)
+    let pendingModalAction = null;
+    function showConfirmModal(title, message, onConfirm, confirmText = "تأكيد") {
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-message").textContent = message;
+      const btn = document.getElementById("modal-confirm");
+      btn.textContent = confirmText;
+      pendingModalAction = onConfirm;
+      const modal = document.getElementById("confirm-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function hideConfirmModal() {
+      const modal = document.getElementById("confirm-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      pendingModalAction = null;
+    }
+
+    document.getElementById("modal-cancel").addEventListener("click", hideConfirmModal);
+    document.getElementById("modal-confirm").addEventListener("click", () => {
+      const fn = pendingModalAction;
+      hideConfirmModal();
+      if (typeof fn === "function") fn();
+    });
+
+    // =========================================================================
+    // QUIZ ACTIONS
+    // =========================================================================
+    function startNewQuiz(customQuestions = null) {
+      const pool = customQuestions ? customQuestions : getFilteredQuestions();
+      if (pool.length === 0) return;
+
+      state.quizQuestions = shuffleArray(pool);
+      state.currentIndex = 0;
+      state.userAnswers = {};
+      state.reviewFilter = "all";
+      state.view = "quiz";
+      state.endTime = null;
+      startTimer();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function finishQuiz() {
+      stopTimer();
+      state.endTime = Date.now();
+      state.view = "results";
+
+      // Compute summary and store in history
+      const stats = computeResults();
+      state.history.unshift({
+        attempt: state.attemptNumber,
+        date: new Date().toLocaleDateString("ar-SA"),
+        total: stats.total,
+        correct: stats.correct,
+        percent: stats.percent,
+        chapters: Array.from(state.selectedChapters).sort((a, b) => a - b)
+      });
+      state.attemptNumber += 1;
+      saveHistory();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function computeResults() {
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+      const byChapter = {};
+
+      for (const q of state.quizQuestions) {
+        if (!byChapter[q.chapter]) {
+          byChapter[q.chapter] = { total: 0, correct: 0 };
+        }
+        byChapter[q.chapter].total += 1;
+
+        const ua = state.userAnswers[q.id];
+        if (ua === undefined) {
+          unanswered += 1;
+        } else if (ua === q.answer) {
+          correct += 1;
+          byChapter[q.chapter].correct += 1;
+        } else {
+          wrong += 1;
+        }
+      }
+
+      const total = state.quizQuestions.length;
+      const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
+      return { total, correct, wrong, unanswered, percent, byChapter };
+    }
+
+    function answerQuestion(qId, value) {
+      const q = state.quizQuestions.find(item => item.id === qId);
+      if (!q) return;
+      // In instant mode, lock after first selection so user can't change score mid-question
+      if (state.feedbackMode === "instant" && state.userAnswers[qId] !== undefined) {
+        return;
+      }
+      state.userAnswers[qId] = value;
+      const scrollY = window.scrollY;
+      renderQuiz();
+      window.scrollTo({ top: scrollY, behavior: "instant" });
+    }
+
+    function getChapterColorClasses(color) {
+      const map = {
+        indigo: "bg-indigo-50 text-indigo-700 border-indigo-200",
+        blue: "bg-blue-50 text-blue-700 border-blue-200",
+        emerald: "bg-emerald-50 text-emerald-700 border-emerald-200",
+        amber: "bg-amber-50 text-amber-800 border-amber-200",
+        cyan: "bg-cyan-50 text-cyan-800 border-cyan-200",
+        rose: "bg-rose-50 text-rose-700 border-rose-200"
+      };
+      return map[color] || map.indigo;
+    }
+
+    // =========================================================================
+    // RENDERING
+    // =========================================================================
+    function renderHeaderActions() {
+      const el = document.getElementById("header-actions");
+      if (state.view === "quiz") {
+        el.innerHTML = `
+          <button id="btn-header-back" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 transition">
+            الإعدادات
+          </button>
+        `;
+        document.getElementById("btn-header-back").addEventListener("click", () => {
+          showConfirmModal(
+            "العودة إلى الإعدادات؟",
+            "سيتم إنهاء المحاولة الحالية والعودة لاختيار الفصول.",
+            () => { stopTimer(); state.view = "setup"; render(); },
+            "العودة"
+          );
+        });
+      } else if (state.view === "results") {
+        el.innerHTML = `
+          <button id="btn-header-setup" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+            اختيار الفصول
+          </button>
+        `;
+        document.getElementById("btn-header-setup").addEventListener("click", () => {
+          state.view = "setup";
+          render();
+        });
+      } else {
+        el.innerHTML = `
+          <span class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-100">
+            المحاولة القادمة: #${state.attemptNumber}
+          </span>
+        `;
+      }
+    }
+
+    function renderSetup() {
+      const pool = getFilteredQuestions();
+      const mcqCount = pool.filter(q => q.type === "mcq").length;
+      const tfCount = pool.filter(q => q.type === "tf").length;
+
+      const chapterCardsHtml = CHAPTERS.map(ch => {
+        const chQs = QUESTION_BANK.filter(q => q.chapter === ch.id);
+        const chMcq = chQs.filter(q => q.type === "mcq").length;
+        const chTf = chQs.filter(q => q.type === "tf").length;
+        const isSelected = state.selectedChapters.has(ch.id);
+
+        return `
+          <button type="button" data-ch="${ch.id}"
+            class="chapter-card text-right p-4 rounded-2xl border-2 flex items-start justify-between gap-3 ${
+              isSelected
+                ? "border-indigo-600 bg-indigo-50/60 shadow-sm"
+                : "border-slate-200 bg-white hover:border-slate-300"
+            }">
+            <div class="space-y-1.5">
+              <div class="font-bold text-sm sm:text-base text-slate-900">${ch.title}</div>
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <span class="px-2 py-0.5 rounded-md bg-white/90 border border-slate-200 text-slate-600 font-semibold">${chMcq} اختياري</span>
+                ${chTf > 0
+                  ? `<span class="px-2 py-0.5 rounded-md bg-white/90 border border-slate-200 text-slate-600 font-semibold">${chTf} صح وخطأ</span>`
+                  : `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-400">لا يوجد صح وخطأ</span>`
+                }
+              </div>
+            </div>
+            <div class="w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 mt-0.5 ${
+              isSelected ? "bg-indigo-600 border-indigo-600 text-white" : "border-slate-300 bg-white"
+            }">
+              ${isSelected ? `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>` : ""}
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      const historyHtml = state.history.length > 0 ? `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold text-slate-800">سجل محاولاتك السابقة</h2>
+            <button id="btn-clear-history" class="text-xs font-semibold text-rose-600 hover:text-rose-700">مسح السجل</button>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            ${state.history.slice(0, 6).map(h => `
+              <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-xs">
+                <div>
+                  <span class="font-bold text-slate-800">محاولة #${h.attempt}</span>
+                  <span class="text-slate-400 mr-1.5">${h.date}</span>
+                  <div class="text-slate-500 mt-0.5">الفصول: ${h.chapters.join("، ")}</div>
+                </div>
+                <div class="text-left">
+                  <div class="font-extrabold text-sm ${h.percent >= 80 ? 'text-emerald-600' : h.percent >= 60 ? 'text-amber-600' : 'text-rose-600'}">${h.percent}%</div>
+                  <div class="text-slate-500">${h.correct}/${h.total}</div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      ` : "";
+
+      const html = `
+        <div class="space-y-5 fade-in">
+          <!-- Chapters Selection -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900">1. حدد الفصول التي تريد الاختبار فيها</h2>
+                <p class="text-xs text-slate-500 mt-0.5">سيتم خلط الأسئلة عشوائياً في كل مرة تبدأ فيها الاختبار</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="btn-select-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">تحديد الكل</button>
+                <button id="btn-clear-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">إلغاء الكل</button>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              ${chapterCardsHtml}
+            </div>
+          </section>
+
+          <!-- Options Row -->
+          <section class="grid sm:grid-cols-2 gap-4">
+            <!-- Question Type -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <h2 class="text-sm font-bold text-slate-900 mb-3">2. نوع الأسئلة</h2>
+              <div class="grid grid-cols-3 gap-2">
+                ${[
+                  { id: "all", label: "الكل" },
+                  { id: "mcq", label: "اختياري فقط" },
+                  { id: "tf", label: "صح وخطأ فقط" }
+                ].map(t => `
+                  <button type="button" data-type="${t.id}"
+                    class="py-2.5 px-2 rounded-xl text-xs font-bold border-2 transition ${
+                      state.questionTypeFilter === t.id
+                        ? "border-indigo-600 bg-indigo-600 text-white"
+                        : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                    }">${t.label}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <!-- Feedback Mode -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <h2 class="text-sm font-bold text-slate-900 mb-3">3. طريقة التصحيح</h2>
+              <div class="grid grid-cols-2 gap-2">
+                ${[
+                  { id: "instant", label: "تصحيح فوري" },
+                  { id: "exam", label: "بعد إنهاء الاختبار" }
+                ].map(m => `
+                  <button type="button" data-mode="${m.id}"
+                    class="py-2.5 px-2 rounded-xl text-xs font-bold border-2 transition ${
+                      state.feedbackMode === m.id
+                        ? "border-indigo-600 bg-indigo-600 text-white"
+                        : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                    }">${m.label}</button>
+                `).join("")}
+              </div>
+            </div>
+          </section>
+
+          <!-- Start Bar -->
+          <section class="bg-gradient-to-l from-indigo-700 to-blue-700 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="text-xs text-indigo-100 font-semibold">عدد الأسئلة المختارة</div>
+              <div class="text-2xl sm:text-3xl font-extrabold mt-0.5 tabular-nums">${pool.length} سؤال</div>
+              <div class="text-xs text-indigo-100 mt-1">
+                ${mcqCount} اختيار من متعدد · ${tfCount} صح وخطأ
+              </div>
+            </div>
+            <button id="btn-start-quiz" ${pool.length === 0 ? "disabled" : ""}
+              class="w-full sm:w-auto px-7 py-3.5 rounded-xl font-extrabold text-sm sm:text-base transition shadow-sm flex items-center justify-center gap-2 ${
+                pool.length === 0
+                  ? "bg-white/30 text-white/70 cursor-not-allowed"
+                  : "bg-white text-indigo-700 hover:bg-indigo-50"
+              }">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+              <span>ابدأ الاختبار بترتيب عشوائي</span>
+            </button>
+          </section>
+
+          ${historyHtml}
+        </div>
+      `;
+
+      document.getElementById("main-content").innerHTML = html;
+
+      // Bind listeners
+      document.querySelectorAll("[data-ch]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const chId = Number(btn.getAttribute("data-ch"));
+          if (state.selectedChapters.has(chId)) {
+            state.selectedChapters.delete(chId);
+          } else {
+            state.selectedChapters.add(chId);
+          }
+          render();
+        });
+      });
+
+      document.getElementById("btn-select-all").addEventListener("click", () => {
+        state.selectedChapters = new Set(CHAPTERS.map(c => c.id));
+        render();
+      });
+
+      document.getElementById("btn-clear-all").addEventListener("click", () => {
+        state.selectedChapters.clear();
+        render();
+      });
+
+      document.querySelectorAll("[data-type]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.questionTypeFilter = btn.getAttribute("data-type");
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-mode]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.feedbackMode = btn.getAttribute("data-mode");
+          render();
+        });
+      });
+
+      document.getElementById("btn-start-quiz").addEventListener("click", () => startNewQuiz());
+
+      const clearHistBtn = document.getElementById("btn-clear-history");
+      if (clearHistBtn) {
+        clearHistBtn.addEventListener("click", () => {
+          showConfirmModal("مسح السجل", "هل تريد مسح سجل المحاولات السابقة؟", () => {
+            state.history = [];
+            state.attemptNumber = 1;
+            saveHistory();
+            render();
+          }, "مسح");
+        });
+      }
+    }
+
+    function renderQuiz() {
+      const total = state.quizQuestions.length;
+      const answeredCount = Object.keys(state.userAnswers).length;
+      const progressPct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+
+      let correctSoFar = 0;
+      if (state.feedbackMode === "instant") {
+        for (const item of state.quizQuestions) {
+          if (state.userAnswers[item.id] === item.answer) correctSoFar += 1;
+        }
+      }
+
+      const questionsHtml = state.quizQuestions.map((q, qIndex) => {
+        const userAns = state.userAnswers[q.id];
+        const showFeedback = state.feedbackMode === "instant" && userAns !== undefined;
+
+        let optionsHtml = "";
+        if (q.type === "mcq") {
+          optionsHtml = `
+            <div class="grid gap-3">
+              ${q.options.map((opt, idx) => {
+                let cls = "border-slate-200 bg-white text-slate-800 hover:border-indigo-400";
+                let badgeCls = "bg-slate-100 text-slate-700";
+                let iconHtml = "";
+
+                if (showFeedback) {
+                  if (idx === q.answer) {
+                    cls = "border-emerald-500 bg-emerald-50 text-emerald-900 ring-1 ring-emerald-500";
+                    badgeCls = "bg-emerald-600 text-white";
+                    iconHtml = `<span class="text-emerald-600 font-bold text-sm shrink-0">✓ صحيح</span>`;
+                  } else if (idx === userAns && idx !== q.answer) {
+                    cls = "border-rose-500 bg-rose-50 text-rose-900 ring-1 ring-rose-500";
+                    badgeCls = "bg-rose-600 text-white";
+                    iconHtml = `<span class="text-rose-600 font-bold text-sm shrink-0">✗ خطأ</span>`;
+                  } else {
+                    cls = "border-slate-200 bg-slate-50 text-slate-400";
+                    badgeCls = "bg-slate-200 text-slate-400";
+                  }
+                } else if (userAns === idx) {
+                  cls = "border-indigo-600 bg-indigo-50 text-indigo-900 ring-1 ring-indigo-600";
+                  badgeCls = "bg-indigo-600 text-white";
+                }
+
+                return `
+                  <button type="button" data-qid="${q.id}" data-opt="${idx}" ${showFeedback ? "disabled" : ""}
+                    class="option-btn w-full text-right p-4 rounded-xl border-2 flex items-center justify-between gap-3 ${cls}">
+                    <div class="flex items-center gap-3">
+                      <span class="w-8 h-8 rounded-lg font-bold text-sm flex items-center justify-center shrink-0 ${badgeCls}">${AR_LETTERS[idx]}</span>
+                      <span class="font-semibold text-sm sm:text-base leading-snug">${opt}</span>
+                    </div>
+                    ${iconHtml}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          `;
+        } else {
+          const tfOptions = [
+            { val: true, label: "صح", icon: "✓" },
+            { val: false, label: "خطأ", icon: "✗" }
+          ];
+          optionsHtml = `
+            <div class="grid grid-cols-2 gap-3 sm:gap-4">
+              ${tfOptions.map(item => {
+                let cls = "border-slate-200 bg-white text-slate-800 hover:border-indigo-400";
+                let badgeCls = "bg-slate-100 text-slate-700";
+
+                if (showFeedback) {
+                  if (item.val === q.answer) {
+                    cls = "border-emerald-500 bg-emerald-50 text-emerald-900 ring-1 ring-emerald-500";
+                    badgeCls = "bg-emerald-600 text-white";
+                  } else if (item.val === userAns && item.val !== q.answer) {
+                    cls = "border-rose-500 bg-rose-50 text-rose-900 ring-1 ring-rose-500";
+                    badgeCls = "bg-rose-600 text-white";
+                  } else {
+                    cls = "border-slate-200 bg-slate-50 text-slate-400";
+                    badgeCls = "bg-slate-200 text-slate-400";
+                  }
+                } else if (userAns === item.val) {
+                  cls = "border-indigo-600 bg-indigo-50 text-indigo-900 ring-1 ring-indigo-600";
+                  badgeCls = "bg-indigo-600 text-white";
+                }
+
+                return `
+                  <button type="button" data-qid="${q.id}" data-tf="${item.val}" ${showFeedback ? "disabled" : ""}
+                    class="option-btn p-5 rounded-xl border-2 flex flex-col items-center justify-center gap-2 font-extrabold text-base sm:text-lg ${cls}">
+                    <span class="w-10 h-10 rounded-full flex items-center justify-center text-lg ${badgeCls}">${item.icon}</span>
+                    <span>${item.label}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          `;
+        }
+
+        const feedbackBanner = showFeedback ? `
+          <div class="mt-4 p-4 rounded-xl border ${
+            userAns === q.answer
+              ? "bg-emerald-50 border-emerald-200 text-emerald-900"
+              : "bg-rose-50 border-rose-200 text-rose-900"
+          }">
+            <div class="font-bold text-sm">
+              ${userAns === q.answer ? "إجابة صحيحة! أحسنت." : "إجابة غير صحيحة."}
+            </div>
+            ${q.note ? `<div class="text-xs sm:text-sm mt-1 font-semibold">${q.note}</div>` : ""}
+          </div>
+        ` : "";
+
+        return `
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 tabular-nums">
+                  سؤال ${qIndex + 1} من ${total}
+                </span>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">
+                  ${q.type === "mcq" ? "اختيار من متعدد" : "صح أم خطأ"}
+                </span>
+              </div>
+            </div>
+
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 leading-relaxed mb-5">
+              ${q.q}
+            </h2>
+
+            ${optionsHtml}
+            ${feedbackBanner}
+          </section>
+        `;
+      }).join("");
+
+      const html = `
+        <div class="space-y-4">
+          <!-- Sticky Progress Strip -->
+          <div class="sticky-bar sticky top-2 z-30 bg-white/95 backdrop-blur rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-700 mb-2">
+              <div class="flex items-center gap-3">
+                <span>تمت الإجابة: <span class="text-indigo-700 tabular-nums">${answeredCount}</span> من <span class="tabular-nums">${total}</span></span>
+                ${state.feedbackMode === "instant"
+                  ? `<span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">الصحيح: ${correctSoFar}</span>`
+                  : ""
+                }
+              </div>
+              <button id="btn-finish-top" class="px-3.5 py-1.5 rounded-xl font-bold text-xs text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition">
+                إنهاء الاختبار وعرض النتيجة
+              </button>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="progress-bar-fill h-full bg-gradient-to-l from-indigo-600 to-blue-500 rounded-full" style="width: ${progressPct}%"></div>
+            </div>
+          </div>
+
+          <!-- All Questions Stacked -->
+          <div class="space-y-4">
+            ${questionsHtml}
+          </div>
+
+          <!-- Bottom Submit Bar -->
+          <div class="flex items-center justify-center pt-2 pb-6">
+            <button id="btn-finish-now" class="w-full sm:w-auto px-10 py-3.5 rounded-xl font-extrabold text-sm sm:text-base bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-md">
+              تسليم الاختبار وعرض النتيجة ✓
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("main-content").innerHTML = html;
+
+      // Bind answer buttons
+      document.querySelectorAll("[data-opt]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          answerQuestion(btn.getAttribute("data-qid"), Number(btn.getAttribute("data-opt")));
+        });
+      });
+
+      document.querySelectorAll("[data-tf]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          answerQuestion(btn.getAttribute("data-qid"), btn.getAttribute("data-tf") === "true");
+        });
+      });
+
+      const handleFinish = () => {
+        const remaining = total - answeredCount;
+        if (remaining > 0) {
+          showConfirmModal(
+            "إنهاء الاختبار؟",
+            `تبقّى لديك ${remaining} سؤالاً لم تُجب عنها. هل تريد تسليم الاختبار الآن؟`,
+            () => finishQuiz(),
+            "نعم، سلّم الاختبار"
+          );
+        } else {
+          finishQuiz();
+        }
+      };
+
+      document.getElementById("btn-finish-top").addEventListener("click", handleFinish);
+      document.getElementById("btn-finish-now").addEventListener("click", handleFinish);
+    }
+
+    function renderResults() {
+      const stats = computeResults();
+      const elapsed = state.startTime && state.endTime ? formatDuration(state.endTime - state.startTime) : "--:--";
+      const wrongOrSkipped = state.quizQuestions.filter(q => state.userAnswers[q.id] !== q.answer);
+
+      let gradeLabel = "تحتاج لمزيد من المراجعة";
+      let gradeColor = "text-rose-600";
+      if (stats.percent >= 90) { gradeLabel = "ممتاز! إتقان رائع"; gradeColor = "text-emerald-600"; }
+      else if (stats.percent >= 80) { gradeLabel = "جيد جداً! أداء متميز"; gradeColor = "text-emerald-600"; }
+      else if (stats.percent >= 70) { gradeLabel = "جيد"; gradeColor = "text-blue-600"; }
+      else if (stats.percent >= 60) { gradeLabel = "مقبول"; gradeColor = "text-amber-600"; }
+
+      const chapterBreakdownHtml = Object.keys(stats.byChapter)
+        .map(Number)
+        .sort((a, b) => a - b)
+        .map(chId => {
+          const ch = CHAPTERS.find(c => c.id === chId);
+          const data = stats.byChapter[chId];
+          const pct = data.total > 0 ? Math.round((data.correct / data.total) * 100) : 0;
+          const barColor = pct >= 80 ? "bg-emerald-500" : pct >= 60 ? "bg-amber-500" : "bg-rose-500";
+          return `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-bold">
+                <span class="text-slate-700">${ch.title}</span>
+                <span class="tabular-nums text-slate-600">${data.correct}/${data.total} (${pct}%)</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full ${barColor} rounded-full" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+      // Filter review items
+      const reviewList = state.quizQuestions.filter(q => {
+        const isRight = state.userAnswers[q.id] === q.answer;
+        if (state.reviewFilter === "wrong") return !isRight;
+        if (state.reviewFilter === "correct") return isRight;
+        return true;
+      });
+
+      const reviewHtml = reviewList.map((q, idx) => {
+        const ua = state.userAnswers[q.id];
+        const isRight = ua === q.answer;
+        const ch = CHAPTERS.find(c => c.id === q.chapter);
+
+        const formatAns = (val) => {
+          if (val === undefined) return "لم تتم الإجابة";
+          if (q.type === "tf") return val ? "صح" : "خطأ";
+          return `${AR_LETTERS[val]}- ${q.options[val]}`;
+        };
+
+        return `
+          <div class="p-4 rounded-xl border ${isRight ? "border-emerald-200 bg-emerald-50/40" : "border-rose-200 bg-rose-50/40"}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-md border ${getChapterColorClasses(ch.color)}">${ch.short}</span>
+              <span class="text-xs font-extrabold ${isRight ? "text-emerald-700" : "text-rose-700"}">
+                ${isRight ? "✓ إجابة صحيحة" : ua === undefined ? "— بدون إجابة" : "✗ إجابة خاطئة"}
+              </span>
+            </div>
+            <div class="font-bold text-sm sm:text-base text-slate-900 mb-2">${idx + 1}. ${q.q}</div>
+            <div class="text-xs sm:text-sm space-y-1">
+              <div class="${isRight ? 'text-emerald-800' : 'text-rose-800'}">
+                <span class="font-semibold">إجابتك:</span> ${formatAns(ua)}
+              </div>
+              ${!isRight ? `
+                <div class="text-emerald-800 font-semibold">
+                  <span>الإجابة الصحيحة:</span> ${formatAns(q.answer)}
+                </div>
+              ` : ""}
+              ${q.note ? `<div class="text-slate-600 text-xs font-semibold">${q.note}</div>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const html = `
+        <div class="space-y-5 fade-in">
+          <!-- Summary Card -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+            <div class="flex flex-col sm:flex-row items-center gap-6">
+              <div class="w-28 h-28 rounded-full border-8 ${stats.percent >= 80 ? 'border-emerald-500' : stats.percent >= 60 ? 'border-amber-500' : 'border-rose-500'} flex flex-col items-center justify-center shrink-0">
+                <span class="text-3xl font-extrabold text-slate-900 tabular-nums">${stats.percent}%</span>
+              </div>
+              <div class="flex-1 text-center sm:text-right">
+                <div class="text-xl sm:text-2xl font-extrabold ${gradeColor}">${gradeLabel}</div>
+
+                <div class="grid grid-cols-3 gap-2.5 mt-4">
+                  <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-center">
+                    <div class="text-lg font-extrabold text-emerald-700 tabular-nums">${stats.correct}</div>
+                    <div class="text-xs font-semibold text-emerald-800">صحيحة</div>
+                  </div>
+                  <div class="bg-rose-50 border border-rose-200 rounded-xl p-2.5 text-center">
+                    <div class="text-lg font-extrabold text-rose-700 tabular-nums">${stats.wrong}</div>
+                    <div class="text-xs font-semibold text-rose-800">خاطئة</div>
+                  </div>
+                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-center">
+                    <div class="text-lg font-extrabold text-slate-700 tabular-nums">${stats.unanswered}</div>
+                    <div class="text-xs font-semibold text-slate-600">متروكة</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3 mt-6 pt-5 border-t border-slate-100">
+              <button id="btn-retry-shuffled" class="flex-1 min-w-[200px] py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition shadow-sm">
+                ↻ إعادة الاختبار بترتيب عشوائي جديد
+              </button>
+              ${wrongOrSkipped.length > 0 ? `
+                <button id="btn-retry-wrong" class="flex-1 min-w-[200px] py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition shadow-sm">
+                  إعادة الأسئلة الخاطئة فقط (${wrongOrSkipped.length})
+                </button>
+              ` : ""}
+              <button id="btn-back-setup" class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+                تغيير الفصول
+              </button>
+            </div>
+          </section>
+
+          <!-- Chapter Breakdown -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <h3 class="text-base font-bold text-slate-900 mb-4">أداؤك حسب الفصول</h3>
+            <div class="space-y-3.5">
+              ${chapterBreakdownHtml}
+            </div>
+          </section>
+
+          <!-- Review Answers -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h3 class="text-base font-bold text-slate-900">مراجعة الإجابات</h3>
+              <div class="flex items-center gap-1.5">
+                ${[
+                  { id: "all", label: `الكل (${stats.total})` },
+                  { id: "wrong", label: `الخاطئة (${wrongOrSkipped.length})` },
+                  { id: "correct", label: `الصحيحة (${stats.correct})` }
+                ].map(f => `
+                  <button data-rfilter="${f.id}" class="px-3 py-1 rounded-lg text-xs font-bold transition ${
+                    state.reviewFilter === f.id
+                      ? "bg-indigo-600 text-white"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  }">${f.label}</button>
+                `).join("")}
+              </div>
+            </div>
+            <div class="space-y-3">
+              ${reviewHtml || `<div class="text-center py-8 text-sm text-slate-500 font-semibold">لا توجد أسئلة ضمن هذا التصنيف.</div>`}
+            </div>
+          </section>
+        </div>
+      `;
+
+      document.getElementById("main-content").innerHTML = html;
+
+      document.getElementById("btn-retry-shuffled").addEventListener("click", () => {
+        startNewQuiz(state.quizQuestions);
+      });
+
+      const retryWrongBtn = document.getElementById("btn-retry-wrong");
+      if (retryWrongBtn) {
+        retryWrongBtn.addEventListener("click", () => startNewQuiz(wrongOrSkipped));
+      }
+
+      document.getElementById("btn-back-setup").addEventListener("click", () => {
+        state.view = "setup";
+        render();
+      });
+
+      document.querySelectorAll("[data-rfilter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.reviewFilter = btn.getAttribute("data-rfilter");
+          render();
+        });
+      });
+    }
+
+    function render() {
+      renderHeaderActions();
+      if (state.view === "setup") renderSetup();
+      else if (state.view === "quiz") renderQuiz();
+      else if (state.view === "results") renderResults();
+    }
+
+
+
+    // Initial render
+    applyTheme();
+    render();
+  </script>
+</body>
+</html>
